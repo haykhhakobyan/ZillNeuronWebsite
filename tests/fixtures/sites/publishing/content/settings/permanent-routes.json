@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "path": "/privacy",
+      "reason": "Website privacy policy"
+    },
+    {
+      "path": "/terms",
+      "reason": "Website terms"
+    },
+    {
+      "path": "/support",
+      "reason": "Website support"
+    },
+    {
+      "path": "/games/fx-unpublished/privacy",
+      "reason": "Store listing privacy URL (fixture)"
+    },
+    {
+      "path": "/games/fx-unpublished/delete-account",
+      "reason": "Account deletion URL (fixture)"
+    },
+    {
+      "path": "/games/fx-old-name/privacy",
+      "reason": "Privacy URL published before the slug rename (fixture)"
+    },
+    {
+      "path": "/games/fx-renamed/privacy",
+      "reason": "Privacy URL after the slug rename (fixture)"
+    }
+  ]
+}

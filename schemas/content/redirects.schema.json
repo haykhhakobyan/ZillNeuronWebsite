@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "GENERATED from src/lib/content/schemas.ts by `pnpm content:schema`. Do not edit by hand.",
+  "title": "Redirects",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "Editor hint: path to the generated JSON Schema. Not used by the website.",
+      "type": "string",
+      "pattern": "^(?:\\.\\.\\/)+schemas\\/content\\/[a-z-]+\\.schema\\.json$"
+    },
+    "redirects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "permanent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source",
+          "destination",
+          "permanent"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "redirects"
+  ],
+  "additionalProperties": false
+}

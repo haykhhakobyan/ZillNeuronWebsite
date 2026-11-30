@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./themes/blockmates-paper-light.css";
+
+/*
+ * Tailwind theme mapping. Default Tailwind colors, fonts and font sizes are
+ * cleared so that only ZillNeuron tokens can be used in class names.
+ * Values reference CSS variables, so utilities automatically follow the
+ * active theme (corporate by default, game theme inside [data-theme]).
+ */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-brand-deep-black: var(--zn-brand-deep-black);
+  --color-brand-neural-slate: var(--zn-brand-neural-slate);
+  --color-brand-electric-teal: var(--zn-brand-electric-teal);
+  --color-brand-soft-white: var(--zn-brand-soft-white);
+
+  --color-bg: var(--zn-color-bg);
+  --color-bg-secondary: var(--zn-color-bg-secondary);
+  --color-surface: var(--zn-color-surface);
+  --color-text: var(--zn-color-text);
+  --color-text-secondary: var(--zn-color-text-secondary);
+  --color-text-muted: var(--zn-color-text-muted);
+  --color-accent: var(--zn-color-accent);
+  --color-accent-hover: var(--zn-color-accent-hover);
+  --color-on-accent: var(--zn-color-on-accent);
+  --color-link: var(--zn-color-link);
+  --color-border: var(--zn-color-border);
+  --color-border-strong: var(--zn-color-border-strong);
+  --color-focus: var(--zn-color-focus);
+  --color-success: var(--zn-color-success);
+  --color-warning: var(--zn-color-warning);
+  --color-error: var(--zn-color-error);
+  --color-info: var(--zn-color-info);
+  --color-disabled-bg: var(--zn-color-disabled-bg);
+  --color-disabled-text: var(--zn-color-disabled-text);
+  --color-placeholder-bg: var(--zn-color-placeholder-bg);
+  --color-placeholder-border: var(--zn-color-placeholder-border);
+
+  --font-*: initial;
+  --font-heading: var(--zn-font-heading);
+  --font-body: var(--zn-font-body);
+
+  /* Type scale (fluid where useful). Name → size, line-height, weight, tracking. */
+  --text-*: initial;
+  --text-display: clamp(2.75rem, 1.55rem + 4.8vw, 5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 700;
+  --text-h1: clamp(2.25rem, 1.55rem + 2.8vw, 3.5rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 700;
+  --text-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 650;
+  --text-h3: clamp(1.375rem, 1.22rem + 0.6vw, 1.75rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--font-weight: 600;
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.3;
+  --text-h4--font-weight: 600;
+  --text-body-lg: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
+  --text-body-lg--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.55;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.3;
+  --text-label--font-weight: 600;
+  --text-nav: 0.9375rem;
+  --text-nav--line-height: 1.3;
+  --text-nav--font-weight: 500;
+  --text-button: 1rem;
+  --text-button--line-height: 1.25;
+  --text-button--font-weight: 600;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.3;
+  --text-eyebrow--letter-spacing: 0.12em;
+  --text-eyebrow--font-weight: 600;
+
+  --container-content: var(--zn-container-content);
+  --container-wide: var(--zn-container-wide);
+  --container-reading: var(--zn-container-reading);
+
+  --radius-sm: var(--zn-radius-sm);
+  --radius-md: var(--zn-radius-md);
+  --radius-lg: var(--zn-radius-lg);
+
+  --shadow-raised: var(--zn-shadow-raised);
+  --ease-standard: var(--zn-ease-standard);
+}
+
+@utility section-y {
+  padding-block: var(--zn-space-section);
+}
+
+@utility gutter-x {
+  padding-inline: var(--zn-gutter);
+}
+
+@utility focus-ring {
+  outline: 2px solid var(--zn-color-focus);
+  outline-offset: 3px;
+}
+
+@layer base {
+  html {
+    background-color: var(--zn-color-bg);
+    color: var(--zn-color-text);
+    font-family: var(--zn-font-body);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--zn-header-height) + 1rem);
+  }
+
+  body {
+    min-height: 100dvh;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--zn-font-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Prevent background scrolling while a modal dialog (mobile menu) is open. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  /* Visible, consistent focus indicator for every interactive element. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--zn-color-focus);
+    outline-offset: 3px;
+    border-radius: var(--zn-radius-sm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Game content area: the theme selector also paints the area background. */
+[data-theme] {
+  background-color: var(--zn-color-bg);
+  color: var(--zn-color-text);
+}
+
+[data-theme="blockmates-paper-light"] .zn-paper-grid {
+  background-image:
+    linear-gradient(var(--zn-game-paper-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--zn-game-paper-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}

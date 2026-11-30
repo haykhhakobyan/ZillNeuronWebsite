@@ -1,0 +1,36 @@
+{
+  "internalId": "fx-draft",
+  "slug": "fx-draft",
+  "title": "CANARY Draft Fixture Title Q7Z",
+  "shortName": "CANARY-Q7Z",
+  "subtitle": "Fictional game used only by automated tests",
+  "category": "Test fixture",
+  "genres": ["Puzzle"],
+  "shortDescription": "CANARY draft short description that must never be rendered.",
+  "gameplay": "CANARY draft gameplay that must never be rendered.",
+  "developer": "ZillNeuron",
+  "publisher": "ZillNeuron",
+  "lifecycle": "in-development",
+  "publication": "draft",
+  "archived": false,
+  "featured": true,
+  "displayOrder": 8,
+  "features": [
+    {
+      "title": "Fixture feature",
+      "description": "Fixture feature description."
+    }
+  ],
+  "faq": [],
+  "media": {
+    "screenshots": [],
+    "placeholderScreenshotCount": 0
+  },
+  "platforms": [],
+  "appearance": {
+    "themePreset": "corporate-dark",
+    "sections": ["gameplay", "features"]
+  },
+  "accountDeletionApplicable": false,
+  "seo": {}
+}

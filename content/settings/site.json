@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/content/site.schema.json",
+  "company": {
+    "copyrightHolder": "ZillNeuron",
+    "socialLinks": [],
+    "legalLines": []
+  },
+  "seo": {
+    "defaultDescription": "ZillNeuron is an independent game development and publishing studio creating engaging games across multiple genres.",
+    "defaultSocialImage": null
+  }
+}

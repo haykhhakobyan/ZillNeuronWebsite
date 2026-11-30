@@ -1,0 +1,610 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "GENERATED from src/lib/content/schemas.ts by `pnpm content:schema`. Do not edit by hand.",
+  "title": "ZillNeuron game (content/games/<slug>/game.json)",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "Editor hint: path to the generated JSON Schema. Not used by the website.",
+      "type": "string",
+      "pattern": "^(?:\\.\\.\\/)+schemas\\/content\\/[a-z-]+\\.schema\\.json$"
+    },
+    "internalId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Permanent identifier. Never change it, even when the slug changes."
+    },
+    "slug": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Public URL name (/games/<slug>). Must equal the folder name. Renaming a public slug needs redirects."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Full public title, e.g. \"Blockmates: Logic Puzzle\"."
+    },
+    "shortName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "Short name used in links and labels, e.g. \"Blockmates\"."
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "category": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "genres": {
+      "default": [],
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    },
+    "shortDescription": {
+      "default": "",
+      "description": "One or two sentences. Required before publishing.",
+      "type": "string",
+      "maxLength": 300
+    },
+    "gameplay": {
+      "default": "",
+      "description": "\"How it plays\" text. Required when the gameplay section is shown.",
+      "type": "string",
+      "maxLength": 2000
+    },
+    "developer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Developer name as it should appear publicly."
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Publisher name as it should appear publicly."
+    },
+    "lifecycle": {
+      "type": "string",
+      "enum": [
+        "in-development",
+        "coming-soon",
+        "alpha",
+        "beta",
+        "released",
+        "discontinued"
+      ],
+      "description": "Product stage. Independent of publication. See docs/game-publishing.md."
+    },
+    "publication": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "unpublished"
+      ],
+      "description": "draft: never public. published: public page and listings. unpublished: page withdrawn, legal/support URLs stay."
+    },
+    "archived": {
+      "default": false,
+      "description": "true: the page stays reachable but leaves all listings.",
+      "type": "boolean"
+    },
+    "featured": {
+      "default": false,
+      "description": "Promote on the homepage (published, non-archived, non-discontinued games only).",
+      "type": "boolean"
+    },
+    "displayOrder": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Sort order in every list (lower first; ties sorted by title)."
+    },
+    "releaseDate": {
+      "description": "YYYY-MM-DD. Only once officially announced.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "features": {
+      "default": [],
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "title",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "faq": {
+      "default": [],
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "question",
+          "answer"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "media": {
+      "type": "object",
+      "properties": {
+        "icon": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "src": {
+                  "type": "string",
+                  "pattern": "^\\/(?:games\\/[a-z0-9-]+|brand)\\/(?:[a-z0-9][a-z0-9._-]*\\/)*[a-z0-9][a-z0-9._-]*\\.(?:png|jpe?g|webp|avif)$"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 8192
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 8192
+                },
+                "alt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 250
+                }
+              },
+              "required": [
+                "src",
+                "width",
+                "height",
+                "alt"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "logo": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "src": {
+                  "type": "string",
+                  "pattern": "^\\/(?:games\\/[a-z0-9-]+|brand)\\/(?:[a-z0-9][a-z0-9._-]*\\/)*[a-z0-9][a-z0-9._-]*\\.(?:png|jpe?g|webp|avif)$"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 8192
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 8192
+                },
+                "alt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 250
+                }
+              },
+              "required": [
+                "src",
+                "width",
+                "height",
+                "alt"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hero": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "src": {
+                  "type": "string",
+                  "pattern": "^\\/(?:games\\/[a-z0-9-]+|brand)\\/(?:[a-z0-9][a-z0-9._-]*\\/)*[a-z0-9][a-z0-9._-]*\\.(?:png|jpe?g|webp|avif)$"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 8192
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 8192
+                },
+                "alt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 250
+                }
+              },
+              "required": [
+                "src",
+                "width",
+                "height",
+                "alt"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "promo": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "src": {
+                  "type": "string",
+                  "pattern": "^\\/(?:games\\/[a-z0-9-]+|brand)\\/(?:[a-z0-9][a-z0-9._-]*\\/)*[a-z0-9][a-z0-9._-]*\\.(?:png|jpe?g|webp|avif)$"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 8192
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 8192
+                },
+                "alt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 250
+                }
+              },
+              "required": [
+                "src",
+                "width",
+                "height",
+                "alt"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "socialImage": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "src": {
+                  "type": "string",
+                  "pattern": "^\\/(?:games\\/[a-z0-9-]+|brand)\\/(?:[a-z0-9][a-z0-9._-]*\\/)*[a-z0-9][a-z0-9._-]*\\.(?:png|jpe?g|webp|avif)$"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 8192
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 8192
+                },
+                "alt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 250
+                }
+              },
+              "required": [
+                "src",
+                "width",
+                "height",
+                "alt"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "screenshots": {
+          "default": [],
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string",
+                "pattern": "^\\/(?:games\\/[a-z0-9-]+|brand)\\/(?:[a-z0-9][a-z0-9._-]*\\/)*[a-z0-9][a-z0-9._-]*\\.(?:png|jpe?g|webp|avif)$"
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 16,
+                "maximum": 8192
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 16,
+                "maximum": 8192
+              },
+              "alt": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 250
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 99
+              }
+            },
+            "required": [
+              "src",
+              "width",
+              "height",
+              "alt",
+              "order"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "placeholderScreenshotCount": {
+          "default": 0,
+          "description": "Labelled empty frames shown while no approved screenshots exist. Set 0 once screenshots are added.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "trailer": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string",
+                  "const": "youtube"
+                },
+                "videoId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{11}$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "required": [
+                "provider",
+                "videoId",
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "platforms": {
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "android",
+              "ios",
+              "windows",
+              "steam",
+              "web",
+              "other"
+            ],
+            "description": "Platform identifier."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "hidden",
+              "coming-soon",
+              "testing",
+              "live",
+              "removed"
+            ],
+            "description": "hidden: never shown (unannounced). coming-soon / testing: shown as status only, no store link. live: public listing (needs storeUrl). removed: shown as \"No longer available\"."
+          },
+          "storeUrl": {
+            "description": "Official public store listing URL. Only for live platforms; never a testing link.",
+            "type": "string"
+          },
+          "storeUrlConfirmed": {
+            "default": false,
+            "description": "Set to true only after you opened storeUrl and confirmed it is the public listing under the ZillNeuron account. Validation never contacts the store.",
+            "type": "boolean"
+          },
+          "showBadge": {
+            "default": false,
+            "description": "Use official store badge artwork (W06). Live platforms only.",
+            "type": "boolean"
+          },
+          "releaseNote": {
+            "description": "Optional public note, e.g. \"Planned for 2027\". No links or email addresses.",
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "platform",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "appearance": {
+      "type": "object",
+      "properties": {
+        "themePreset": {
+          "type": "string",
+          "enum": [
+            "corporate-dark",
+            "blockmates-paper-light"
+          ],
+          "description": "Approved visual preset. Custom colors, CSS or HTML are not possible."
+        },
+        "sections": {
+          "maxItems": 5,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "description",
+              "gameplay",
+              "features",
+              "screenshots",
+              "faq"
+            ]
+          },
+          "description": "Visible page sections in order. Support & legal links are always shown."
+        }
+      },
+      "required": [
+        "themePreset",
+        "sections"
+      ],
+      "additionalProperties": false
+    },
+    "accountDeletionApplicable": {
+      "type": "boolean",
+      "description": "true if players can have accounts; requires delete-account.md and keeps /games/<slug>/delete-account."
+    },
+    "seo": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 70
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "socialImage": {
+          "type": "object",
+          "properties": {
+            "src": {
+              "type": "string",
+              "pattern": "^\\/(?:games\\/[a-z0-9-]+|brand)\\/(?:[a-z0-9][a-z0-9._-]*\\/)*[a-z0-9][a-z0-9._-]*\\.(?:png|jpe?g|webp|avif)$"
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 8192
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 16,
+              "maximum": 8192
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 250
+            }
+          },
+          "required": [
+            "src",
+            "width",
+            "height",
+            "alt"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "internalId",
+    "slug",
+    "title",
+    "shortName",
+    "developer",
+    "publisher",
+    "lifecycle",
+    "publication",
+    "displayOrder",
+    "media",
+    "platforms",
+    "appearance",
+    "accountDeletionApplicable"
+  ],
+  "additionalProperties": false
+}

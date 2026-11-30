@@ -1,0 +1,41 @@
+{
+  "internalId": "fx-no-platform",
+  "slug": "fx-no-platform",
+  "title": "Fixture fx-no-platform",
+  "shortName": "fx-no-platform",
+  "subtitle": "Fictional game used only by automated tests",
+  "category": "Test fixture",
+  "genres": ["Puzzle"],
+  "shortDescription": "Short description of the fixture game fx-no-platform.",
+  "gameplay": "Gameplay text of the fixture game fx-no-platform.",
+  "developer": "ZillNeuron",
+  "publisher": "ZillNeuron",
+  "lifecycle": "released",
+  "publication": "published",
+  "archived": false,
+  "featured": false,
+  "displayOrder": 4,
+  "features": [
+    {
+      "title": "Fixture feature",
+      "description": "Fixture feature description."
+    }
+  ],
+  "faq": [],
+  "media": {
+    "screenshots": [],
+    "placeholderScreenshotCount": 0
+  },
+  "platforms": [
+    {
+      "platform": "android",
+      "status": "removed"
+    }
+  ],
+  "appearance": {
+    "themePreset": "corporate-dark",
+    "sections": ["gameplay", "features"]
+  },
+  "accountDeletionApplicable": false,
+  "seo": {}
+}

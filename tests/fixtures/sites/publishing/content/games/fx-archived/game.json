@@ -1,0 +1,36 @@
+{
+  "internalId": "fx-archived",
+  "slug": "fx-archived",
+  "title": "Fixture fx-archived",
+  "shortName": "fx-archived",
+  "subtitle": "Fictional game used only by automated tests",
+  "category": "Test fixture",
+  "genres": ["Puzzle"],
+  "shortDescription": "Short description of the fixture game fx-archived.",
+  "gameplay": "Gameplay text of the fixture game fx-archived.",
+  "developer": "ZillNeuron",
+  "publisher": "ZillNeuron",
+  "lifecycle": "in-development",
+  "publication": "published",
+  "archived": true,
+  "featured": true,
+  "displayOrder": 6,
+  "features": [
+    {
+      "title": "Fixture feature",
+      "description": "Fixture feature description."
+    }
+  ],
+  "faq": [],
+  "media": {
+    "screenshots": [],
+    "placeholderScreenshotCount": 0
+  },
+  "platforms": [],
+  "appearance": {
+    "themePreset": "corporate-dark",
+    "sections": ["gameplay", "features"]
+  },
+  "accountDeletionApplicable": false,
+  "seo": {}
+}

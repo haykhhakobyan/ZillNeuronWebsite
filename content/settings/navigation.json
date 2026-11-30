@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/content/navigation.schema.json",
+  "main": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Games",
+      "href": "/games",
+      "children": [
+        {
+          "label": "All Games",
+          "href": "/games"
+        },
+        {
+          "label": "Available Games",
+          "href": "/games#available"
+        },
+        {
+          "label": "Upcoming Games",
+          "href": "/games/upcoming"
+        }
+      ]
+    },
+    {
+      "label": "About Us",
+      "href": "/about"
+    },
+    {
+      "label": "Support",
+      "href": "/support"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Games",
+      "href": "/games"
+    },
+    {
+      "label": "About Us",
+      "href": "/about"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ]
+}

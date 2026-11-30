@@ -1,0 +1,41 @@
+{
+  "internalId": "fx-rename-test",
+  "slug": "fx-renamed",
+  "title": "Fixture fx-renamed",
+  "shortName": "fx-renamed",
+  "subtitle": "Fictional game used only by automated tests",
+  "category": "Test fixture",
+  "genres": ["Puzzle"],
+  "shortDescription": "Short description of the fixture game fx-renamed.",
+  "gameplay": "Gameplay text of the fixture game fx-renamed.",
+  "developer": "ZillNeuron",
+  "publisher": "ZillNeuron",
+  "lifecycle": "beta",
+  "publication": "published",
+  "archived": false,
+  "featured": false,
+  "displayOrder": 3,
+  "features": [
+    {
+      "title": "Fixture feature",
+      "description": "Fixture feature description."
+    }
+  ],
+  "faq": [],
+  "media": {
+    "screenshots": [],
+    "placeholderScreenshotCount": 0
+  },
+  "platforms": [
+    {
+      "platform": "android",
+      "status": "testing"
+    }
+  ],
+  "appearance": {
+    "themePreset": "corporate-dark",
+    "sections": ["gameplay", "features"]
+  },
+  "accountDeletionApplicable": false,
+  "seo": {}
+}

@@ -1,0 +1,41 @@
+{
+  "internalId": "fx-discontinued",
+  "slug": "fx-discontinued",
+  "title": "Fixture fx-discontinued",
+  "shortName": "fx-discontinued",
+  "subtitle": "Fictional game used only by automated tests",
+  "category": "Test fixture",
+  "genres": ["Puzzle"],
+  "shortDescription": "Short description of the fixture game fx-discontinued.",
+  "gameplay": "Gameplay text of the fixture game fx-discontinued.",
+  "developer": "ZillNeuron",
+  "publisher": "ZillNeuron",
+  "lifecycle": "discontinued",
+  "publication": "published",
+  "archived": false,
+  "featured": true,
+  "displayOrder": 5,
+  "features": [
+    {
+      "title": "Fixture feature",
+      "description": "Fixture feature description."
+    }
+  ],
+  "faq": [],
+  "media": {
+    "screenshots": [],
+    "placeholderScreenshotCount": 0
+  },
+  "platforms": [
+    {
+      "platform": "android",
+      "status": "removed"
+    }
+  ],
+  "appearance": {
+    "themePreset": "corporate-dark",
+    "sections": ["gameplay", "features"]
+  },
+  "accountDeletionApplicable": false,
+  "seo": {}
+}

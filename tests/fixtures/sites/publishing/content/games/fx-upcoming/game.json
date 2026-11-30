@@ -1,0 +1,45 @@
+{
+  "internalId": "fx-upcoming",
+  "slug": "fx-upcoming",
+  "title": "Fixture fx-upcoming",
+  "shortName": "fx-upcoming",
+  "subtitle": "Fictional game used only by automated tests",
+  "category": "Test fixture",
+  "genres": ["Puzzle"],
+  "shortDescription": "Short description of the fixture game fx-upcoming.",
+  "gameplay": "Gameplay text of the fixture game fx-upcoming.",
+  "developer": "ZillNeuron",
+  "publisher": "ZillNeuron",
+  "lifecycle": "coming-soon",
+  "publication": "published",
+  "archived": false,
+  "featured": true,
+  "displayOrder": 1,
+  "features": [
+    {
+      "title": "Fixture feature",
+      "description": "Fixture feature description."
+    }
+  ],
+  "faq": [],
+  "media": {
+    "screenshots": [],
+    "placeholderScreenshotCount": 0
+  },
+  "platforms": [
+    {
+      "platform": "android",
+      "status": "coming-soon"
+    },
+    {
+      "platform": "ios",
+      "status": "hidden"
+    }
+  ],
+  "appearance": {
+    "themePreset": "corporate-dark",
+    "sections": ["gameplay", "features"]
+  },
+  "accountDeletionApplicable": false,
+  "seo": {}
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/content/permanent-routes.schema.json",
+  "routes": [
+    {
+      "path": "/privacy",
+      "reason": "Website privacy policy (mandatory footer link)"
+    },
+    {
+      "path": "/terms",
+      "reason": "Website terms of use (mandatory footer link)"
+    },
+    {
+      "path": "/support",
+      "reason": "Website support hub (mandatory footer link)"
+    },
+    {
+      "path": "/games/blockmates/privacy",
+      "reason": "Blockmates privacy policy URL for store listings"
+    },
+    {
+      "path": "/games/blockmates/terms",
+      "reason": "Blockmates terms of use URL"
+    },
+    {
+      "path": "/games/blockmates/support",
+      "reason": "Blockmates player support URL for store listings"
+    },
+    {
+      "path": "/games/blockmates/delete-account",
+      "reason": "Blockmates account deletion URL for Google Play"
+    }
+  ]
+}

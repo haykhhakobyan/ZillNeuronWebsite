@@ -1,0 +1,36 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["**/content/games/*/game.json", "**/templates/game/game.json"],
+      "url": "./schemas/content/game.schema.json"
+    },
+    {
+      "fileMatch": ["**/content/company/home.json"],
+      "url": "./schemas/content/home.schema.json"
+    },
+    {
+      "fileMatch": ["**/content/company/contact.json"],
+      "url": "./schemas/content/contact.schema.json"
+    },
+    {
+      "fileMatch": ["**/content/settings/site.json"],
+      "url": "./schemas/content/site.schema.json"
+    },
+    {
+      "fileMatch": ["**/content/settings/navigation.json"],
+      "url": "./schemas/content/navigation.schema.json"
+    },
+    {
+      "fileMatch": ["**/content/settings/features.json"],
+      "url": "./schemas/content/features.schema.json"
+    },
+    {
+      "fileMatch": ["**/content/settings/redirects.json"],
+      "url": "./schemas/content/redirects.schema.json"
+    },
+    {
+      "fileMatch": ["**/content/settings/permanent-routes.json"],
+      "url": "./schemas/content/permanent-routes.schema.json"
+    }
+  ]
+}

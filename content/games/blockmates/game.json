@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schemas/content/game.schema.json",
+  "internalId": "blockmates",
+  "slug": "blockmates",
+  "title": "Blockmates: Logic Puzzle",
+  "shortName": "Blockmates",
+  "subtitle": "A mobile logic puzzle game",
+  "category": "Mobile logic puzzle",
+  "genres": ["Puzzle"],
+  "shortDescription": "Guide several colorful blocks at once, each to its own target, through grid-based logic puzzles that ask you to plan every move.",
+  "gameplay": "Blockmates is a portrait, grid-based puzzle game. You control multiple colored blocks simultaneously: every move you make applies to all of them, and each block must reach the target that matches its color. Obstacles and the grid itself shape how the blocks travel, so solving a level means thinking several steps ahead. Puzzles grow progressively more challenging as you advance.",
+  "developer": "ZillNeuron",
+  "publisher": "ZillNeuron",
+  "lifecycle": "in-development",
+  "publication": "published",
+  "archived": false,
+  "featured": true,
+  "displayOrder": 1,
+  "features": [
+    {
+      "title": "Move every block at once",
+      "description": "One input moves all of your blocks together, so each move has to work for the whole group."
+    },
+    {
+      "title": "Grid-based logic puzzles",
+      "description": "Obstacles and board layouts turn simple moves into puzzles that reward planning ahead."
+    },
+    {
+      "title": "Steps and star ratings",
+      "description": "Each level counts your steps; solve it more efficiently to earn more stars."
+    },
+    {
+      "title": "Hints when you are stuck",
+      "description": "Use a hint to get unstuck and keep progressing through the levels."
+    }
+  ],
+  "faq": [],
+  "media": {
+    "icon": null,
+    "logo": null,
+    "hero": null,
+    "promo": null,
+    "socialImage": null,
+    "screenshots": [],
+    "placeholderScreenshotCount": 4,
+    "trailer": null
+  },
+  "platforms": [
+    {
+      "platform": "android",
+      "status": "coming-soon",
+      "showBadge": false
+    }
+  ],
+  "appearance": {
+    "themePreset": "blockmates-paper-light",
+    "sections": ["gameplay", "features", "screenshots"]
+  },
+  "accountDeletionApplicable": true,
+  "seo": {}
+}

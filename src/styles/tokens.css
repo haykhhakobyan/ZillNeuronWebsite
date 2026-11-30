@@ -1,0 +1,83 @@
+/*
+ * ZillNeuron design tokens — single source of truth for colors, typography,
+ * layout and motion. Components must use these tokens (directly or through
+ * the Tailwind theme mapping in globals.css), never raw hex values.
+ *
+ * APPROVED brand colors (do not change without owner approval):
+ *   Deep Black    #101820
+ *   Neural Slate  #263746
+ *   Electric Teal #00C9B7
+ *   Soft White    #F5F7FA
+ *
+ * Everything else in this file is a PROVISIONAL supplementary value proposed in
+ * W01/W02 for accessibility and interface states. Contrast is verified by
+ * tests/unit/theme-contrast.test.ts.
+ */
+
+:root {
+  /* ---- Approved brand palette (raw) -------------------------------------- */
+  --zn-brand-deep-black: #101820;
+  --zn-brand-neural-slate: #263746;
+  --zn-brand-electric-teal: #00c9b7;
+  --zn-brand-soft-white: #f5f7fa;
+
+  /* ---- Supplementary values (provisional) -------------------------------- */
+  --zn-brand-teal-ink: #007a70; /* teal for text/links on LIGHT backgrounds */
+  --zn-brand-surface: #18232e; /* elevated surface between Deep Black and Slate */
+
+  /* ---- Semantic color tokens: Corporate Dark (default theme) ------------ */
+  --zn-color-bg: var(--zn-brand-deep-black);
+  --zn-color-bg-secondary: var(--zn-brand-neural-slate);
+  --zn-color-surface: var(--zn-brand-surface);
+  --zn-color-text: var(--zn-brand-soft-white);
+  --zn-color-text-secondary: #d3dae1;
+  --zn-color-text-muted: #a7b3bf;
+  --zn-color-accent: var(--zn-brand-electric-teal);
+  --zn-color-accent-hover: #33d4c5;
+  --zn-color-on-accent: var(--zn-brand-deep-black);
+  --zn-color-link: var(--zn-brand-electric-teal);
+  --zn-color-border: #2c3d4d;
+  --zn-color-border-strong: #5b7085;
+  --zn-color-focus: var(--zn-brand-electric-teal);
+  --zn-color-success: #5dd39e;
+  --zn-color-warning: #f2c14e;
+  --zn-color-error: #ff8a80;
+  --zn-color-info: #7cc4ff;
+  --zn-color-disabled-bg: #1f2b36;
+  --zn-color-disabled-text: #6b7a88;
+  --zn-color-placeholder-bg: #15202a;
+  --zn-color-placeholder-border: #4a5e71;
+
+  /* ---- Typography -------------------------------------------------------- */
+  /* --font-sora / --font-inter etc. are injected by next/font (src/lib/fonts.ts). */
+  --zn-font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --zn-font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- Layout ------------------------------------------------------------ */
+  --zn-container-content: 75rem; /* 1200px */
+  --zn-container-wide: 90rem; /* 1440px */
+  --zn-container-reading: 45rem; /* 720px */
+  --zn-gutter: clamp(1rem, 0.6rem + 2vw, 2rem); /* 16–32px */
+  --zn-space-section: clamp(4rem, 2.8rem + 5vw, 8rem); /* 64–128px */
+  --zn-header-height: 4.5rem;
+
+  /* ---- Shape & elevation (restrained) ------------------------------------ */
+  --zn-radius-sm: 0.375rem;
+  --zn-radius-md: 0.5rem;
+  --zn-radius-lg: 1rem;
+  --zn-shadow-raised: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 24px rgb(0 0 0 / 0.18);
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --zn-duration-fast: 150ms;
+  --zn-duration-base: 220ms;
+  --zn-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --zn-duration-fast: 0ms;
+    --zn-duration-base: 0ms;
+  }
+}

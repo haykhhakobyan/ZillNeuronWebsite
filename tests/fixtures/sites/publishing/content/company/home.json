@@ -1,0 +1,28 @@
+{
+  "hero": {
+    "eyebrow": "Fixture studio",
+    "intro": "Fixture homepage for automated publishing tests.",
+    "genres": ["Puzzle"],
+    "primaryAction": {
+      "label": "Explore our games",
+      "href": "/games"
+    },
+    "secondaryAction": {
+      "label": "About the studio",
+      "href": "/about"
+    }
+  },
+  "featuredGames": {
+    "description": "Fixture featured games."
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Fixture about section",
+    "body": ["Fixture body text."],
+    "nameMeaning": [],
+    "link": {
+      "label": "More",
+      "href": "/about"
+    }
+  }
+}

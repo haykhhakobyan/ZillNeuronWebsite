@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../schemas/content/game.schema.json",
+  "internalId": "new-game",
+  "slug": "new-game",
+  "title": "REPLACE: Full game title",
+  "shortName": "REPLACE: Short name",
+  "subtitle": "REPLACE: One-line subtitle (or delete this line)",
+  "category": "REPLACE: Category (or delete this line)",
+  "genres": [],
+  "shortDescription": "REPLACE: One or two sentences describing the game.",
+  "gameplay": "REPLACE: How the game plays (shown under How it plays).",
+  "developer": "ZillNeuron",
+  "publisher": "ZillNeuron",
+  "lifecycle": "in-development",
+  "publication": "draft",
+  "archived": false,
+  "featured": false,
+  "displayOrder": 100,
+  "features": [
+    {
+      "title": "REPLACE: Feature title",
+      "description": "REPLACE: One sentence about the feature."
+    }
+  ],
+  "faq": [],
+  "media": {
+    "icon": null,
+    "logo": null,
+    "hero": null,
+    "promo": null,
+    "socialImage": null,
+    "screenshots": [],
+    "placeholderScreenshotCount": 0,
+    "trailer": null
+  },
+  "platforms": [{ "platform": "android", "status": "hidden" }],
+  "appearance": {
+    "themePreset": "corporate-dark",
+    "sections": ["gameplay", "features"]
+  },
+  "accountDeletionApplicable": true,
+  "seo": {}
+}

@@ -1,0 +1,59 @@
+# ── Dependencies ────────────────────────────────────────────────
+/node_modules
+/.pnp
+.pnp.*
+
+# ── Next.js / build output ──────────────────────────────────────
+/.next/
+/.next-fixture/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# ── Tests ───────────────────────────────────────────────────────
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/.lighthouseci/
+
+# ── Environment files: NEVER commit real values ─────────────────
+.env
+.env.*
+!.env.example
+
+# ── Secrets, keys, backups, private data ────────────────────────
+*.pem
+*.key
+*.p12
+*.pfx
+*.sql
+*.dump
+*.backup
+/backups/
+/secrets/
+
+# ── Platform / tooling ──────────────────────────────────────────
+.vercel
+.DS_Store
+Thumbs.db
+desktop.ini
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ── Editors (shared settings may be committed explicitly) ───────
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ── Local-only material (never commit) ──────────────────────────
+# confidential/ is the local confidential workspace (docs/game-publishing.md):
+# unannounced projects, internal artwork, private testing information.
+/Claude outputs/
+/confidential/
+/private-assets/

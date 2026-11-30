@@ -1,0 +1,24 @@
+{
+  "redirects": [
+    {
+      "source": "/games/fx-old-name",
+      "destination": "/games/fx-renamed",
+      "permanent": true
+    },
+    {
+      "source": "/games/fx-old-name/privacy",
+      "destination": "/games/fx-renamed/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/games/fx-old-name/terms",
+      "destination": "/games/fx-renamed/terms",
+      "permanent": true
+    },
+    {
+      "source": "/games/fx-old-name/support",
+      "destination": "/games/fx-renamed/support",
+      "permanent": true
+    }
+  ]
+}

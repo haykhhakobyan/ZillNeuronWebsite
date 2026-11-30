@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "GENERATED from src/lib/content/schemas.ts by `pnpm content:schema`. Do not edit by hand.",
+  "title": "Homepage content",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "Editor hint: path to the generated JSON Schema. Not used by the website.",
+      "type": "string",
+      "pattern": "^(?:\\.\\.\\/)+schemas\\/content\\/[a-z-]+\\.schema\\.json$"
+    },
+    "hero": {
+      "type": "object",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "genres": {
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "primaryAction": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "href": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "href"
+          ],
+          "additionalProperties": false
+        },
+        "secondaryAction": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "href": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "href"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "eyebrow",
+        "intro",
+        "genres",
+        "primaryAction"
+      ],
+      "additionalProperties": false
+    },
+    "featuredGames": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "additionalProperties": false
+    },
+    "about": {
+      "type": "object",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "body": {
+          "minItems": 1,
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          }
+        },
+        "nameMeaning": {
+          "maxItems": 4,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "term": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 30
+              },
+              "meaning": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            },
+            "required": [
+              "term",
+              "meaning"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "link": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "href": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "href"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "eyebrow",
+        "title",
+        "body",
+        "nameMeaning"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "hero",
+    "featuredGames",
+    "about"
+  ],
+  "additionalProperties": false
+}

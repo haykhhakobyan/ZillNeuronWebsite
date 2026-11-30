@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "GENERATED from src/lib/content/schemas.ts by `pnpm content:schema`. Do not edit by hand.",
+  "title": "Site settings",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "Editor hint: path to the generated JSON Schema. Not used by the website.",
+      "type": "string",
+      "pattern": "^(?:\\.\\.\\/)+schemas\\/content\\/[a-z-]+\\.schema\\.json$"
+    },
+    "company": {
+      "type": "object",
+      "properties": {
+        "copyrightHolder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "socialLinks": {
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "href": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "href"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "legalLines": {
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "required": [
+        "copyrightHolder",
+        "socialLinks",
+        "legalLines"
+      ],
+      "additionalProperties": false
+    },
+    "seo": {
+      "type": "object",
+      "properties": {
+        "defaultDescription": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "defaultSocialImage": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "src": {
+                  "type": "string",
+                  "pattern": "^\\/(?:games\\/[a-z0-9-]+|brand)\\/(?:[a-z0-9][a-z0-9._-]*\\/)*[a-z0-9][a-z0-9._-]*\\.(?:png|jpe?g|webp|avif)$"
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 8192
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 8192
+                },
+                "alt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 250
+                }
+              },
+              "required": [
+                "src",
+                "width",
+                "height",
+                "alt"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "defaultDescription",
+        "defaultSocialImage"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "company",
+    "seo"
+  ],
+  "additionalProperties": false
+}

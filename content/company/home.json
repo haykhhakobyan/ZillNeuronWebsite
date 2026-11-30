@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/content/home.schema.json",
+  "hero": {
+    "eyebrow": "Independent game studio",
+    "intro": "ZillNeuron is an independent studio developing and publishing games that are easy to pick up and rewarding to master — across puzzle, strategy, multiplayer and other genres.",
+    "genres": ["Puzzle", "Strategy", "Multiplayer", "More genres to come"],
+    "primaryAction": {
+      "label": "Explore our games",
+      "href": "/games"
+    },
+    "secondaryAction": {
+      "label": "About the studio",
+      "href": "/about"
+    }
+  },
+  "featuredGames": {
+    "description": "Each ZillNeuron game has its own look and personality, built on the same commitment to great play."
+  },
+  "about": {
+    "eyebrow": "About ZillNeuron",
+    "title": "Strength in play. Intelligence in design.",
+    "body": [
+      "We build games around a simple belief: a great game is fun from the first minute and keeps you thinking long after you put it down.",
+      "Every ZillNeuron game is designed with care for clear rules, satisfying challenge and a polished player experience — whatever the genre."
+    ],
+    "nameMeaning": [
+      {
+        "term": "Zill",
+        "meaning": "Strength."
+      },
+      {
+        "term": "Neuron",
+        "meaning": "A nerve cell — the spark of thought."
+      }
+    ],
+    "link": {
+      "label": "More about ZillNeuron",
+      "href": "/about"
+    }
+  }
+}

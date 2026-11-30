@@ -1,0 +1,8 @@
+# Local-only folders. Never uploaded by `vercel` CLI deployments.
+# (Git-based deployments only receive committed files; these are also git-ignored.)
+/confidential
+/private-assets
+/.next-fixture
+/Claude outputs
+/test-results
+/playwright-report

@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "GENERATED from src/lib/content/schemas.ts by `pnpm content:schema`. Do not edit by hand.",
+  "title": "Feature flags",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "Editor hint: path to the generated JSON Schema. Not used by the website.",
+      "type": "string",
+      "pattern": "^(?:\\.\\.\\/)+schemas\\/content\\/[a-z-]+\\.schema\\.json$"
+    },
+    "homeFeaturedGames": {
+      "type": "boolean",
+      "description": "Featured game(s) section on the homepage."
+    },
+    "homeUpcomingGames": {
+      "type": "boolean",
+      "description": "Upcoming games section on the homepage."
+    },
+    "gameScreenshots": {
+      "type": "boolean",
+      "description": "Screenshot sections on game pages."
+    },
+    "gameFaq": {
+      "type": "boolean",
+      "description": "FAQ sections on game pages."
+    },
+    "footerSocialLinks": {
+      "type": "boolean",
+      "description": "Social links column in the footer."
+    }
+  },
+  "required": [
+    "homeFeaturedGames",
+    "homeUpcomingGames",
+    "gameScreenshots",
+    "gameFaq",
+    "footerSocialLinks"
+  ],
+  "additionalProperties": false
+}

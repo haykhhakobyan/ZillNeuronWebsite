@@ -1,0 +1,46 @@
+/*
+ * Game theme preset: "blockmates-paper-light"  —  PROVISIONAL
+ *
+ * Inspired by the approved Blockmates direction (warm cream paper, hand-drawn
+ * marker art, colorful blocks). These colors are NOT the game's approved
+ * palette; replace them with values taken from approved Blockmates assets.
+ *
+ * Scope: applies only inside an element with data-theme="blockmates-paper-light"
+ * (the game content area). The shared ZillNeuron header and footer keep the
+ * corporate tokens because they sit outside that element.
+ */
+
+[data-theme="blockmates-paper-light"] {
+  --zn-color-bg: #f7f1e3;
+  --zn-color-bg-secondary: #efe5cf;
+  --zn-color-surface: #fffbf3;
+  --zn-color-text: #2a2420;
+  --zn-color-text-secondary: #463b33;
+  --zn-color-text-muted: #635649;
+  --zn-color-accent: #1f5fad;
+  --zn-color-accent-hover: #194f91;
+  --zn-color-on-accent: #ffffff;
+  --zn-color-link: #1f5fad;
+  --zn-color-border: #ddd0b8;
+  --zn-color-border-strong: #2a2420;
+  --zn-color-focus: #1f5fad;
+  --zn-color-success: #2a7347;
+  --zn-color-warning: #8a5a00;
+  --zn-color-error: #b3261e;
+  --zn-color-info: #1f5fad;
+  --zn-color-disabled-bg: #e6dcc7;
+  --zn-color-disabled-text: #8c7d6c;
+  --zn-color-placeholder-bg: #fffbf3;
+  --zn-color-placeholder-border: #8c7b66;
+
+  /* Decorative block colors — never used for text. */
+  --zn-game-block-red: #e0533d;
+  --zn-game-block-yellow: #f2b632;
+  --zn-game-block-green: #3fa060;
+  --zn-game-block-blue: #2f78c4;
+
+  /* Subtle "paper grid" background, echoing the grid-based puzzles. */
+  --zn-game-paper-grid: #e8dcc3;
+
+  color-scheme: light;
+}

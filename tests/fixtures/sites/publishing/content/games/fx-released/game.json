@@ -1,0 +1,48 @@
+{
+  "internalId": "fx-released",
+  "slug": "fx-released",
+  "title": "Fixture fx-released",
+  "shortName": "fx-released",
+  "subtitle": "Fictional game used only by automated tests",
+  "category": "Test fixture",
+  "genres": ["Puzzle"],
+  "shortDescription": "Short description of the fixture game fx-released.",
+  "gameplay": "Gameplay text of the fixture game fx-released.",
+  "developer": "ZillNeuron",
+  "publisher": "ZillNeuron",
+  "lifecycle": "released",
+  "publication": "published",
+  "archived": false,
+  "featured": true,
+  "displayOrder": 2,
+  "features": [
+    {
+      "title": "Fixture feature",
+      "description": "Fixture feature description."
+    }
+  ],
+  "faq": [],
+  "media": {
+    "screenshots": [],
+    "placeholderScreenshotCount": 0
+  },
+  "platforms": [
+    {
+      "platform": "android",
+      "status": "live",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.example.fixture.released",
+      "storeUrlConfirmed": true
+    },
+    {
+      "platform": "ios",
+      "status": "coming-soon",
+      "releaseNote": "Planned later"
+    }
+  ],
+  "appearance": {
+    "themePreset": "corporate-dark",
+    "sections": ["gameplay", "features"]
+  },
+  "accountDeletionApplicable": false,
+  "seo": {}
+}

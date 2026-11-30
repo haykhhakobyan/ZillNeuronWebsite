@@ -1,0 +1,14 @@
+{
+  "title": "Contact",
+  "status": "placeholder",
+  "plannedMilestone": "W05",
+  "intro": "Fixture contact page.",
+  "addresses": [
+    {
+      "purpose": "press",
+      "label": "Press",
+      "email": "canary-unverified-press@zillneuron.com",
+      "verified": false
+    }
+  ]
+}

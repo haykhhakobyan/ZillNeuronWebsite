@@ -1,0 +1,11 @@
+{
+  "company": {
+    "copyrightHolder": "ZillNeuron",
+    "socialLinks": [],
+    "legalLines": []
+  },
+  "seo": {
+    "defaultDescription": "Fixture site for automated publishing tests.",
+    "defaultSocialImage": null
+  }
+}

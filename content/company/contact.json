@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/content/contact.schema.json",
+  "title": "Contact",
+  "status": "placeholder",
+  "plannedMilestone": "W05 / W09",
+  "intro": "Contact email addresses will be published here once the company mailbox is set up and verified.",
+  "addresses": []
+}
