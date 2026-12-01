@@ -1,0 +1,158 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "GENERATED from src/lib/content/schemas.ts by `pnpm content:schema`. Do not edit by hand.",
+  "title": "Games portfolio and Upcoming Games page text",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "Editor hint: path to the generated JSON Schema. Not used by the website.",
+      "type": "string",
+      "pattern": "^(?:\\.\\.\\/)+schemas\\/content\\/[a-z-]+\\.schema\\.json$"
+    },
+    "games": {
+      "type": "object",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "available": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 300
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false,
+          "description": "Games with an active store listing."
+        },
+        "upcoming": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 300
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false,
+          "description": "Published pre-release games."
+        },
+        "catalogue": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 300
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false,
+          "description": "Released games without a store listing, and discontinued games. Hidden when empty."
+        },
+        "empty": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Shown only when no game is listed at all."
+        }
+      },
+      "required": [
+        "title",
+        "intro",
+        "available",
+        "upcoming",
+        "catalogue",
+        "empty"
+      ],
+      "additionalProperties": false
+    },
+    "upcoming": {
+      "type": "object",
+      "properties": {
+        "eyebrow": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "empty": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "emptyLink": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "href": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "href"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "title",
+        "intro",
+        "empty",
+        "emptyLink"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "games",
+    "upcoming"
+  ],
+  "additionalProperties": false
+}

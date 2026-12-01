@@ -46,7 +46,8 @@
 
   /* Type scale (fluid where useful). Name → size, line-height, weight, tracking. */
   --text-*: initial;
-  --text-display: clamp(2.75rem, 1.55rem + 4.8vw, 5rem);
+  /* W05 final: 32px at 320 → ~36px at 390 (slogan on two lines) → 80px from ~1200px wide. */
+  --text-display: clamp(2rem, 0.95rem + 5.4vw, 5rem);
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.025em;
   --text-display--font-weight: 700;
@@ -100,6 +101,10 @@
 
 @utility section-y {
   padding-block: var(--zn-space-section);
+}
+
+@utility section-y-compact {
+  padding-block: var(--zn-space-section-compact);
 }
 
 @utility gutter-x {
@@ -172,10 +177,33 @@
   color: var(--zn-color-text);
 }
 
+/*
+ * W06: a faint board grid behind the game hero only, fading out towards the bottom
+ * and the text column so it never competes with content. Drawn on a pseudo-element
+ * so the mask does not affect the hero content.
+ */
 [data-theme="blockmates-paper-light"] .zn-paper-grid {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-theme="blockmates-paper-light"] .zn-paper-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
-    linear-gradient(var(--zn-game-paper-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--zn-game-paper-grid) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(var(--zn-game-paper-grid) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--zn-game-paper-grid) 1.5px, transparent 1.5px);
+  background-size: 48px 48px;
   background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 70% 90% at 85% 40%, #000 20%, transparent 75%);
+}
+
+/* Small block-shaped feature markers: block color, ink outline, soft offset shadow. */
+[data-theme="blockmates-paper-light"] .zn-block-marker {
+  border: 2px solid var(--zn-game-ink);
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 rgb(72 56 40 / 0.25);
 }

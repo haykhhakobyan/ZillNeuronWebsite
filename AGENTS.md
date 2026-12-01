@@ -17,3 +17,5 @@ Read [`CLAUDE.md`](CLAUDE.md) before changing anything. Key points for any AI ag
 - Run `pnpm content:validate` after content changes and `pnpm check` before handing work over. After schema changes run `pnpm content:schema`.
 - Games are published through content files only (`docs/game-publishing.md`); never add a page or component for an individual game.
 - Never publish invented legal text, unverified contact details, unannounced projects or confidential media.
+- Do not mark pages approved: `status: pending-approval` / `readiness: "pending-approval"` / `gamePageReadiness` change only after explicit owner approval (W05, W06).
+- Never generate, redraw, crop or recolor game artwork or screenshots; use the supplied files unchanged (W06, `docs/asset-inventory.md`).

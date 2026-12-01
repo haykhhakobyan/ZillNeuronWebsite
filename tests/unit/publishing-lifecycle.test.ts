@@ -131,17 +131,32 @@ describe("new game publishing lifecycle (content files only)", () => {
         { platform: "ios", status: "coming-soon" },
       ],
     });
-    const { result, content } = state();
-    // Live store while still pre-release: allowed, but the game stays upcoming.
-    expect(result.issues.some((i) => i.field === "platforms[0].status" && i.severity === "warning")).toBe(
-      true,
+    // W04-R02: a confirmed live store listing while still pre-release is contradictory
+    // ("upcoming" and downloadable at once) and blocks publication.
+    const prerelease = fx.load();
+    expect(failing(prerelease)).toContainEqual(
+      expect.objectContaining({ severity: "publication-error", field: "platforms[0].status" }),
     );
+    // Until launch the platform stays "testing"; the game remains upcoming without a store action.
+    writeGame({
+      platforms: [
+        { platform: "android", status: "testing" },
+        { platform: "ios", status: "coming-soon" },
+      ],
+    });
+    const { content } = state();
     expect(slugs(content.upcomingGames())).toContain(SLUG);
     expect(slugs(content.availableGames())).not.toContain(SLUG);
   });
 
   it("10–11. becomes available when released, with iOS still coming soon", () => {
-    writeGame({ lifecycle: "released" });
+    writeGame({
+      lifecycle: "released",
+      platforms: [
+        { platform: "android", status: "live", storeUrl: STORE, storeUrlConfirmed: true },
+        { platform: "ios", status: "coming-soon" },
+      ],
+    });
     const { content } = state();
     const game = content.gameBySlug(SLUG);
     expect(slugs(content.availableGames())).toContain(SLUG);
@@ -214,8 +229,8 @@ describe("new game publishing lifecycle (content files only)", () => {
     fx.write("content/settings/permanent-routes.json", {
       routes: [
         { path: "/privacy", reason: "test" },
-        { path: "/games/test-published/privacy", reason: "store listing" },
-        { path: `/games/${SLUG}/privacy`, reason: "published before the rename" },
+        { path: "/games/test-published/privacy", reason: "store listing", gameId: "test-published" },
+        { path: `/games/${SLUG}/privacy`, reason: "published before the rename", gameId: SLUG },
       ],
     });
     state();
@@ -247,7 +262,10 @@ describe("new game publishing lifecycle (content files only)", () => {
     });
     const permanent = fx.readJson("content/settings/permanent-routes.json") as { routes: Json[] };
     fx.write("content/settings/permanent-routes.json", {
-      routes: [...permanent.routes, { path: `/games/${NEW_SLUG}/privacy`, reason: "after the rename" }],
+      routes: [
+        ...permanent.routes,
+        { path: `/games/${NEW_SLUG}/privacy`, reason: "after the rename", gameId: SLUG },
+      ],
     });
     const { content, routes, repository } = state();
     expect(content.gameBySlug(NEW_SLUG)?.internalId).toBe(SLUG);

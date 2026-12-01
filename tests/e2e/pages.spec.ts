@@ -31,7 +31,8 @@ test.describe("public pages", () => {
     await expect(page.locator("body > header, body header").first()).toBeVisible();
 
     const bg = await themed.evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(bg).toBe("rgb(247, 241, 227)");
+    // W06: paper color sampled from the supplied Blockmates key art (#f9f1dc).
+    expect(bg).toBe("rgb(249, 241, 220)");
 
     // No store badge / download link while the game is unreleased; no private links.
     await expect(page.locator('a[href*="play.google.com"], a[href*="apps.apple.com"]')).toHaveCount(0);
@@ -86,7 +87,15 @@ test.describe("responsive layout", () => {
   for (const width of [320, 390, 768, 1024, 1440, 1920]) {
     test(`no horizontal overflow at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      for (const path of ["/", "/games/blockmates", "/games"]) {
+      for (const path of [
+        "/",
+        "/about",
+        "/games",
+        "/games/upcoming",
+        "/support",
+        "/contact",
+        "/games/blockmates",
+      ]) {
         await page.goto(path);
         expect(await hasHorizontalOverflow(page), `${path} @ ${width}px`).toBe(false);
       }

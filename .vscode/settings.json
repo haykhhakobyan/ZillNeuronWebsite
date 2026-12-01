@@ -9,6 +9,10 @@
       "url": "./schemas/content/home.schema.json"
     },
     {
+      "fileMatch": ["**/content/company/portfolio.json"],
+      "url": "./schemas/content/portfolio.schema.json"
+    },
+    {
       "fileMatch": ["**/content/company/contact.json"],
       "url": "./schemas/content/contact.schema.json"
     },

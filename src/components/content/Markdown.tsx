@@ -80,7 +80,34 @@ const components: Components = {
   td: ({ children }) => <td className="border-b border-border px-3 py-2">{children}</td>,
 };
 
-export function Markdown({ content }: { content: MarkdownContent }) {
+/**
+ * "editorial" (company pages, W05): sections separated by a hairline, and top-level
+ * lists whose items start with a bold title ("**Title.** Text") rendered as a
+ * two-column grid of small cards. Purely presentational — the Markdown is unchanged.
+ */
+const editorialClass = [
+  "space-y-6",
+  "[&>h2]:mt-12 [&>h2]:border-t [&>h2]:border-border [&>h2]:pt-10 [&>h2:first-child]:mt-0 [&>h2:first-child]:border-t-0 [&>h2:first-child]:pt-0",
+  "[&>h2]:text-h3",
+  "[&>ul]:grid [&>ul]:list-none [&>ul]:gap-4 [&>ul]:pl-0 sm:[&>ul]:grid-cols-2",
+  "[&>ul>li]:mt-0 [&>ul>li]:rounded-lg [&>ul>li]:border [&>ul>li]:border-border [&>ul>li]:bg-surface [&>ul>li]:p-5 [&>ul>li]:text-body",
+  "[&>ul>li>strong:first-child]:mb-1 [&>ul>li>strong:first-child]:block [&>ul>li>strong:first-child]:font-heading [&>ul>li>strong:first-child]:text-body-lg",
+].join(" ");
+
+export function Markdown({
+  content,
+  variant = "default",
+}: {
+  content: MarkdownContent;
+  variant?: "default" | "editorial";
+}) {
+  if (variant === "editorial") {
+    return (
+      <div className={editorialClass}>
+        <Markdown content={content} />
+      </div>
+    );
+  }
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}

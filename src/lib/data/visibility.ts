@@ -14,7 +14,10 @@
  *
  * Product lifecycle, platform status, store links and badges are separate:
  *  - A platform shows a store action only when it is "live", has a store URL the
- *    owner confirmed (storeUrlConfirmed), and the game is not discontinued.
+ *    owner confirmed (storeUrlConfirmed), and the game is "released" (never for a
+ *    pre-release or discontinued game — W04-R02).
+ *  - presentedPlatformStatus() never shows "Available" for a platform without an
+ *    active store action (e.g. a discontinued game that still lists a live platform).
  *  - A released game is presented as "Available now" only while it has a store action.
  *
  * Permanent resources (privacy, terms, support, account deletion) are
@@ -64,10 +67,35 @@ export function isUpcoming(game: Game, ctx?: VisibilityContext): boolean {
   return isListed(game, ctx) && PRE_RELEASE_LIFECYCLES.includes(game.lifecycle);
 }
 
-/** Platforms with an active store action (link to a public, owner-confirmed listing). */
+/**
+ * Platforms with an active store action (link to a public, owner-confirmed listing).
+ * Only released games are offered in stores: a pre-release game with a live platform is
+ * a publication error (see checkGameCombinations), and this rule keeps even a draft
+ * preview from showing an acquisition action for it.
+ */
 export function storeActions(game: Pick<Game, "lifecycle" | "platforms">): GamePlatform[] {
-  if (game.lifecycle === "discontinued") return [];
+  if (game.lifecycle !== "released") return [];
   return game.platforms.filter((p) => p.status === "live" && Boolean(p.storeUrl) && p.storeUrlConfirmed);
+}
+
+export type PresentedPlatformStatus = Exclude<GamePlatform["status"], "hidden">;
+
+/**
+ * The platform status a visitor sees. "live" is shown only together with an active
+ * store action; otherwise it is presented consistently with the game's lifecycle:
+ *  - discontinued game → "removed" ("No longer available")
+ *  - released game     → "coming-soon" (unconfirmed link: only reachable in a draft preview)
+ *  - pre-release game  → "testing" (publication error: only reachable in a draft preview)
+ */
+export function presentedPlatformStatus(
+  game: Pick<Game, "lifecycle" | "platforms">,
+  platform: GamePlatform,
+): PresentedPlatformStatus {
+  const status = platform.status as PresentedPlatformStatus;
+  if (status !== "live") return status;
+  if (storeActions(game).some((p) => p.platform === platform.platform)) return "live";
+  if (game.lifecycle === "discontinued") return "removed";
+  return game.lifecycle === "released" ? "coming-soon" : "testing";
 }
 
 export function isAvailable(game: Game, ctx?: VisibilityContext): boolean {

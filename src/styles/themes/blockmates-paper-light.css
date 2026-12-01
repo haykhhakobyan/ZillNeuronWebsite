@@ -1,46 +1,53 @@
 /*
- * Game theme preset: "blockmates-paper-light"  —  PROVISIONAL
+ * Game theme preset: "blockmates-paper-light"
  *
- * Inspired by the approved Blockmates direction (warm cream paper, hand-drawn
- * marker art, colorful blocks). These colors are NOT the game's approved
- * palette; replace them with values taken from approved Blockmates assets.
+ * W06: colors sampled from the supplied authentic Blockmates captures and key art
+ * (docs/asset-inventory.md lists the sources). Surfaces follow the cream paper of the
+ * promotional artwork (#f9f1db), so the key art sits on the page without a visible
+ * edge; text and outlines use the game's dark-brown ink; links and the primary
+ * accent are a darkened shade of the game's blue block so they meet WCAG AA.
+ * The block colors are decorative only — never used for text.
+ * Status: provisional until the owner approves the W06 visual review.
  *
  * Scope: applies only inside an element with data-theme="blockmates-paper-light"
- * (the game content area). The shared ZillNeuron header and footer keep the
- * corporate tokens because they sit outside that element.
+ * (the game content area and the homepage spotlight artwork panel). The shared
+ * ZillNeuron header and footer keep the corporate tokens because they sit outside it.
+ * The original in-game MainBackground texture is never used as a website background.
  */
 
 [data-theme="blockmates-paper-light"] {
-  --zn-color-bg: #f7f1e3;
-  --zn-color-bg-secondary: #efe5cf;
-  --zn-color-surface: #fffbf3;
-  --zn-color-text: #2a2420;
-  --zn-color-text-secondary: #463b33;
-  --zn-color-text-muted: #635649;
-  --zn-color-accent: #1f5fad;
-  --zn-color-accent-hover: #194f91;
+  --zn-color-bg: #f9f1dc;
+  --zn-color-bg-secondary: #f1e3c6;
+  --zn-color-surface: #fffaee;
+  --zn-color-text: #33261b;
+  --zn-color-text-secondary: #4a3a2b;
+  --zn-color-text-muted: #64513f;
+  --zn-color-accent: #2a6072;
+  --zn-color-accent-hover: #214d5c;
   --zn-color-on-accent: #ffffff;
-  --zn-color-link: #1f5fad;
-  --zn-color-border: #ddd0b8;
-  --zn-color-border-strong: #2a2420;
-  --zn-color-focus: #1f5fad;
-  --zn-color-success: #2a7347;
-  --zn-color-warning: #8a5a00;
-  --zn-color-error: #b3261e;
-  --zn-color-info: #1f5fad;
-  --zn-color-disabled-bg: #e6dcc7;
-  --zn-color-disabled-text: #8c7d6c;
-  --zn-color-placeholder-bg: #fffbf3;
+  --zn-color-link: #2a6072;
+  --zn-color-border: #dccaa8;
+  --zn-color-border-strong: #5a4633;
+  --zn-color-focus: #2a6072;
+  --zn-color-success: #4d5a16;
+  --zn-color-warning: #7d5200;
+  --zn-color-error: #a63a22;
+  --zn-color-info: #2a6072;
+  --zn-color-disabled-bg: #e9dcc2;
+  --zn-color-disabled-text: #857360;
+  --zn-color-placeholder-bg: #fffaee;
   --zn-color-placeholder-border: #8c7b66;
 
-  /* Decorative block colors — never used for text. */
-  --zn-game-block-red: #e0533d;
-  --zn-game-block-yellow: #f2b632;
-  --zn-game-block-green: #3fa060;
-  --zn-game-block-blue: #2f78c4;
+  /* Decorative block colors sampled from the authentic captures — never used for text. */
+  --zn-game-block-red: #d55c3e;
+  --zn-game-block-blue: #629bac;
+  --zn-game-block-yellow: #f4b930;
+  --zn-game-block-green: #a4ab52;
+  /* Hand-drawn ink used for block outlines and decorative strokes. */
+  --zn-game-ink: #483828;
 
-  /* Subtle "paper grid" background, echoing the grid-based puzzles. */
-  --zn-game-paper-grid: #e8dcc3;
+  /* Faint "paper grid" behind the hero, echoing the game board (fades out; see globals.css). */
+  --zn-game-paper-grid: #e9dcbf;
 
   color-scheme: light;
 }

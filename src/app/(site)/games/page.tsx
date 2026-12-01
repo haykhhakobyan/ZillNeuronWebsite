@@ -1,82 +1,65 @@
 import type { Metadata } from "next";
-import { GameCard } from "@/components/game/GameCard";
-import { Container } from "@/components/layout/Container";
+import { GameGrid } from "@/components/game/GameGrid";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getAvailableGames, getCatalogueGames, getUpcomingGames } from "@/lib/data/games";
+import { getPortfolioContent } from "@/lib/data/site";
 import { buildPageMetadata } from "@/lib/utilities/metadata";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Games",
-  description: "Games developed and published by ZillNeuron.",
-  path: "/games",
-  indexable: false,
-});
+export function generateMetadata(): Metadata {
+  const text = getPortfolioContent().games;
+  return buildPageMetadata({ title: text.title, description: text.intro, path: "/games", indexable: false });
+}
 
+/**
+ * Games portfolio (W05). Text: content/company/portfolio.json. Collections come
+ * from the central W04 visibility rules; every section is hidden when empty, so
+ * the page never shows an empty "Available now" heading.
+ *   available  — listed, released, with an active store action
+ *   upcoming   — listed pre-release games
+ *   catalogue  — listed released games without a store action, and discontinued games
+ */
 export default async function GamesPage() {
+  const text = getPortfolioContent().games;
   const [available, upcoming, catalogue] = await Promise.all([
     getAvailableGames(),
     getUpcomingGames(),
     getCatalogueGames(),
   ]);
+  const sections = [
+    { id: "available", games: available, copy: text.available },
+    { id: "upcoming", games: upcoming, copy: text.upcoming },
+    { id: "more-games", games: catalogue, copy: text.catalogue },
+  ].filter((section) => section.games.length > 0);
 
   return (
     <>
-      <div className="border-b border-border">
-        <Container className="py-16 sm:py-20">
-          <p className="text-eyebrow uppercase text-link">Portfolio</p>
-          <h1 className="mt-4 text-h1">Games</h1>
-          <p className="mt-5 max-w-2xl text-body-lg text-text-secondary">
-            Every game from ZillNeuron — released titles and the ones we are still building.
-          </p>
-        </Container>
-      </div>
-
-      <Section id="available" labelledBy="available-heading">
-        <SectionHeading id="available-heading" title="Available now" />
-        {available.length > 0 ? (
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {available.map((game) => (
-              <li key={game.internalId}>
-                <GameCard game={game} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-6 max-w-2xl text-body-lg text-text-secondary">
-            {catalogue.some((game) => game.lifecycle !== "discontinued")
-              ? "No ZillNeuron games are currently available in app stores."
-              : "No ZillNeuron games have been released yet. See what is in development below."}
-          </p>
-        )}
-      </Section>
-
-      {upcoming.length > 0 ? (
-        <Section id="upcoming" labelledBy="upcoming-heading" tone="surface">
-          <SectionHeading id="upcoming-heading" title="In development & upcoming" />
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {upcoming.map((game) => (
-              <li key={game.internalId}>
-                <GameCard game={game} />
-              </li>
-            ))}
-          </ul>
+      <PageHeader eyebrow={text.eyebrow} title={text.title} lead={<p>{text.intro}</p>} />
+      {sections.length === 0 ? (
+        <Section spacing="compact">
+          <p className="max-w-2xl text-body-lg text-text-secondary">{text.empty}</p>
         </Section>
-      ) : null}
-
-      {/* Released games without a store listing and discontinued games. Hidden when empty. */}
-      {catalogue.length > 0 ? (
-        <Section id="more-games" labelledBy="more-games-heading">
-          <SectionHeading id="more-games-heading" title="More games" />
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {catalogue.map((game) => (
-              <li key={game.internalId}>
-                <GameCard game={game} />
-              </li>
-            ))}
-          </ul>
-        </Section>
-      ) : null}
+      ) : (
+        sections.map((section, index) => (
+          <Section
+            key={section.id}
+            id={section.id}
+            labelledBy={`${section.id}-heading`}
+            spacing="compact"
+            tone={index % 2 === 1 ? "surface" : "default"}
+          >
+            <SectionHeading
+              id={`${section.id}-heading`}
+              title={section.copy.title}
+              description={section.copy.description}
+            />
+            <div className="mt-8">
+              <GameGrid games={section.games} eagerFirst={index === 0} />
+            </div>
+          </Section>
+        ))
+      )}
     </>
   );
 }

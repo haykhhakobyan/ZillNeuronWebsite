@@ -10,7 +10,7 @@ import { expect, test, type APIRequestContext, type Page } from "@playwright/tes
  *   fx-released      published, released, Android live (confirmed) + iOS coming soon, featured
  *   fx-renamed       published, beta; renamed from fx-old-name (redirects)
  *   fx-no-platform   published, released, Android removed
- *   fx-discontinued  published, discontinued, featured (no effect)
+ *   fx-discontinued  published, discontinued, featured (no effect), Android still marked live (warning)
  *   fx-archived      published, archived, featured (no effect)
  *   fx-unpublished   unpublished, approved privacy policy, account deletion
  *   fx-draft         draft with CANARY text
@@ -41,14 +41,14 @@ test("homepage features only eligible games, in display order, without duplicate
   expect(upcoming).toEqual(["Fixture fx-renamed"]);
 });
 
-test("games portfolio sorts games into available, upcoming and more games", async ({ page }) => {
+test("games portfolio sorts games into available, upcoming and More Games", async ({ page }) => {
   await page.goto("/games");
   expect(await cardTitles(page, "Available now")).toEqual(["Fixture fx-released"]);
   expect(await cardTitles(page, "In development & upcoming")).toEqual([
     "Fixture fx-upcoming",
     "Fixture fx-renamed",
   ]);
-  expect(await cardTitles(page, "More games")).toEqual(["Fixture fx-no-platform", "Fixture fx-discontinued"]);
+  expect(await cardTitles(page, "More Games")).toEqual(["Fixture fx-no-platform", "Fixture fx-discontinued"]);
   const html = await page.content();
   for (const hidden of ["fx-archived", "fx-unpublished", "fx-draft"]) expect(html).not.toContain(hidden);
 });
@@ -82,12 +82,48 @@ test("a released game without a live platform is not presented as available", as
   await expect(page.locator('a[href*="play.google.com"]')).toHaveCount(0);
 });
 
-test("a discontinued game has no store action", async ({ page }) => {
+test("a discontinued game has no store action and is never presented as available", async ({ page }) => {
+  // W04-R02: fx-discontinued still lists Android as live (a validation warning).
+  for (const path of ["/games/fx-discontinued", "/games"]) {
+    await page.goto(path);
+    await expect(
+      page.locator('a[href^="https://play.google.com"], a[href^="https://apps.apple.com"]'),
+    ).toHaveCount(0);
+  }
   await page.goto("/games/fx-discontinued");
   await expect(page.getByText("Discontinued", { exact: true })).toBeVisible();
-  await expect(
-    page.locator('a[href^="https://play.google.com"], a[href^="https://apps.apple.com"]'),
-  ).toHaveCount(0);
+  const platforms = page.getByRole("list", { name: "Platform availability" }).first();
+  await expect(platforms).toContainText("No longer available");
+  await expect(platforms).not.toContainText(/\bAvailable\b/);
+
+  await page.goto("/games");
+  const card = page.locator("article").filter({ hasText: "Fixture fx-discontinued" });
+  await expect(card).toContainText("No longer available");
+  await expect(card).not.toContainText(/\bAvailable\b/);
+});
+
+test("the support hub lists every game that still has support resources, but never drafts", async ({
+  page,
+}) => {
+  await page.goto("/support");
+  const hub = page.getByRole("region", { name: "Game support" });
+  const titles = await hub.locator("article h3").allTextContents();
+  expect(titles).toEqual(
+    expect.arrayContaining([
+      "Fixture fx-released",
+      "Fixture fx-unpublished",
+      "Fixture fx-archived",
+      "Fixture fx-discontinued",
+    ]),
+  );
+  expect(titles.join(" ")).not.toContain("fx-draft");
+  const unpublished = hub.locator("article").filter({ hasText: "Fixture fx-unpublished" });
+  // Approved privacy policy: no "In preparation" label on that row.
+  const privacy = unpublished.getByRole("link", { name: /Privacy Policy for/ });
+  await expect(privacy).toHaveAttribute("href", "/games/fx-unpublished/privacy");
+  await expect(privacy).not.toContainText("In preparation");
+  // The unpublished game has no promotional page, so the hub does not link to one.
+  await expect(unpublished.getByRole("link", { name: /game page/ })).toHaveCount(0);
 });
 
 test("an archived game page stays reachable but is not promoted", async ({ page, request }) => {
@@ -127,6 +163,7 @@ test("draft games are absent everywhere, even with draft preview set during the 
     "/sitemap.xml",
     "/robots.txt",
     "/contact",
+    "/support",
   ]) {
     const body = await (await request.get(path)).text();
     for (const canary of CANARIES) expect(body, `${path} contains ${canary}`).not.toContain(canary);
@@ -183,7 +220,9 @@ test("unknown game routes are 404", async ({ request }) => {
 
 test("publishing states have no automatically detectable accessibility violations", async ({ page }) => {
   for (const path of [
+    "/",
     "/games",
+    "/support",
     "/games/fx-released",
     "/games/fx-no-platform",
     "/games/fx-discontinued",

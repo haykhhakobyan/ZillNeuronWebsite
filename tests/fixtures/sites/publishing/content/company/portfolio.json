@@ -1,0 +1,25 @@
+{
+  "games": {
+    "title": "Games",
+    "intro": "Fixture portfolio intro.",
+    "available": {
+      "title": "Available now"
+    },
+    "upcoming": {
+      "title": "In development & upcoming"
+    },
+    "catalogue": {
+      "title": "More Games"
+    },
+    "empty": "Fixture empty portfolio."
+  },
+  "upcoming": {
+    "title": "Upcoming Games",
+    "intro": "Fixture upcoming intro.",
+    "empty": "Fixture: no upcoming games.",
+    "emptyLink": {
+      "label": "See all games",
+      "href": "/games"
+    }
+  }
+}

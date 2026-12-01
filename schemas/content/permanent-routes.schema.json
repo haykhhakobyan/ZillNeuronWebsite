@@ -22,6 +22,13 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200
+          },
+          "gameId": {
+            "description": "internalId of the game this legal/support URL belongs to. Required for /games/<slug>/{privacy,terms,support,delete-account}; a redirect must keep the same game.",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
           }
         },
         "required": [

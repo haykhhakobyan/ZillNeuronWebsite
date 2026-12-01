@@ -15,6 +15,10 @@ export function generateMetadata(): Metadata {
   };
 }
 
+/**
+ * Homepage (W05): hero → featured game(s) → upcoming games not already featured
+ * (hidden when empty) → About teaser. Header and footer carry the other destinations.
+ */
 export default async function HomePage() {
   const home = getHomepageContent();
   const features = getFeatureFlags();
@@ -26,7 +30,7 @@ export default async function HomePage() {
   return (
     <>
       <HomeHero content={home.hero} />
-      <FeaturedGames games={shownFeatured} description={home.featuredGames.description} />
+      <FeaturedGames games={shownFeatured} />
       <UpcomingGames games={upcoming} />
       <AboutIntro content={home.about} />
     </>

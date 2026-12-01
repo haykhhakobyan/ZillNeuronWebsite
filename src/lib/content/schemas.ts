@@ -113,6 +113,7 @@ export const siteSettingsFile = z.strictObject({
     copyrightHolder: text(80),
     socialLinks: z.array(linkItem).max(10),
     legalLines: z.array(text(200)).max(6),
+    description: optionalText(240).meta({ description: "Short studio description shown in the footer." }),
   }),
   seo: z.strictObject({
     defaultDescription: text(200),
@@ -152,6 +153,10 @@ export const permanentRoutesFile = z.strictObject({
         .string()
         .regex(/^\/[a-z0-9/-]*$/, { error: 'Use a lowercase path such as "/games/blockmates/privacy".' }),
       reason: text(200),
+      gameId: identifier.optional().meta({
+        description:
+          "internalId of the game this legal/support URL belongs to. Required for /games/<slug>/{privacy,terms,support,delete-account}; a redirect must keep the same game.",
+      }),
     }),
   ),
 });
@@ -165,11 +170,9 @@ export const homeFile = z.strictObject({
   hero: z.strictObject({
     eyebrow: text(60),
     intro: text(400),
-    genres: z.array(text(40)).max(8),
     primaryAction: linkItem,
     secondaryAction: linkItem.optional(),
   }),
-  featuredGames: z.strictObject({ description: optionalText(300) }),
   about: z.strictObject({
     eyebrow: text(60),
     title: text(120),
@@ -179,12 +182,46 @@ export const homeFile = z.strictObject({
   }),
 });
 
+const portfolioSection = z.strictObject({ title: text(80), description: optionalText(300) });
+
+export const portfolioFile = z.strictObject({
+  $schema: schemaRef,
+  games: z.strictObject({
+    eyebrow: optionalText(40),
+    title: text(80),
+    intro: text(400),
+    available: portfolioSection.meta({ description: "Games with an active store listing." }),
+    upcoming: portfolioSection.meta({ description: "Published pre-release games." }),
+    catalogue: portfolioSection.meta({
+      description: "Released games without a store listing, and discontinued games. Hidden when empty.",
+    }),
+    empty: text(300).meta({ description: "Shown only when no game is listed at all." }),
+  }),
+  upcoming: z.strictObject({
+    eyebrow: optionalText(40),
+    title: text(80),
+    intro: text(400),
+    empty: text(300),
+    emptyLink: linkItem,
+  }),
+});
+
+const pageStatus = z.enum(["placeholder", "pending-approval", "published"]).meta({
+  description:
+    "placeholder: reserved URL, no content yet. pending-approval: complete proposed content awaiting owner approval (never indexed). published: owner-approved.",
+});
+
 export const contactFile = z.strictObject({
   $schema: schemaRef,
   title: text(80),
-  status: z.enum(["placeholder", "published"]),
+  status: pageStatus,
   plannedMilestone: optionalText(20),
+  eyebrow: optionalText(40),
   intro: text(600),
+  supportPrompt: z
+    .strictObject({ title: text(80), body: text(300), link: linkItem })
+    .optional()
+    .meta({ description: "Pointer to game support, shown whatever the mailbox state." }),
   addresses: z.array(
     z.strictObject({
       purpose: z.enum(["general", "support", "privacy", "business", "press"]),
@@ -199,8 +236,10 @@ export const contactFile = z.strictObject({
 export const companyPageFrontmatter = z.strictObject({
   title: text(80),
   description: optionalText(200),
-  status: z.enum(["placeholder", "published"]),
+  status: pageStatus,
   plannedMilestone: optionalText(20),
+  eyebrow: optionalText(40),
+  lead: optionalText(400),
 });
 
 // ---------------------------------------------------------------------------
@@ -360,6 +399,10 @@ export const gameFile = z
       .max(2000)
       .default("")
       .meta({ description: '"How it plays" text. Required when the gameplay section is shown.' }),
+    gameplayTitle: optionalText(60).meta({
+      description:
+        'Heading of the gameplay section, e.g. "One move. Every block." Defaults to "How it plays".',
+    }),
     developer: text(80).meta({ description: "Developer name as it should appear publicly." }),
     publisher: text(80).meta({ description: "Publisher name as it should appear publicly." }),
     lifecycle: z
@@ -391,11 +434,23 @@ export const gameFile = z
       .max(30)
       .default([]),
     media: z.strictObject({
-      icon: mediaAsset.nullable().default(null),
-      logo: mediaAsset.nullable().default(null),
-      hero: mediaAsset.nullable().default(null),
-      promo: mediaAsset.nullable().default(null),
-      socialImage: mediaAsset.nullable().default(null),
+      icon: mediaAsset.nullable().default(null).meta({
+        description:
+          "Square app icon (e.g. 512 × 512). Shown in the game hero, game cards and the support hub.",
+      }),
+      logo: mediaAsset.nullable().default(null).meta({
+        description:
+          "Transparent logo mark or symbol. Shown beside the gameplay section; the page heading always stays text.",
+      }),
+      hero: mediaAsset.nullable().default(null).meta({
+        description: "Hero key art (portrait or landscape). Its own aspect ratio is kept; never cropped.",
+      }),
+      promo: mediaAsset.nullable().default(null).meta({
+        description: "Promotional artwork for the homepage spotlight and game cards (e.g. 1600 × 1200, 4:3).",
+      }),
+      socialImage: mediaAsset.nullable().default(null).meta({
+        description: "Social sharing image for this game page (1200 × 630).",
+      }),
       screenshots: z
         .array(mediaAsset.extend({ order: z.int().min(1).max(99) }))
         .max(12)

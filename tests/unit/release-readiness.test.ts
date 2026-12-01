@@ -52,7 +52,7 @@ describe("URL continuity versus resource readiness", () => {
     expect(codes()).toContain("unregistered-permanent-url content/settings/permanent-routes.json");
   });
 
-  it("reports placeholder media, prototype templates, brand exports and placeholder pages", () => {
+  it("reports placeholder media, unapproved templates, missing brand exports and placeholder pages", () => {
     fx.write(
       "content/games/test-published/game.json",
       baseGame("test-published", {
@@ -61,10 +61,21 @@ describe("URL continuity versus resource readiness", () => {
         media: { screenshots: [], placeholderScreenshotCount: 4 },
       }),
     );
-    const all = codes().join("\n");
-    for (const code of ["missing-game-media", "prototype-route", "missing-brand-asset", "placeholder-page"]) {
+    const noBrand = {
+      horizontalWithSlogan: null,
+      horizontal: null,
+      compactHorizontal: null,
+      vertical: null,
+      symbol: null,
+    };
+    const all = checkReleaseReadiness(fx.load(), { fixture: null, brand: noBrand })
+      .map((i) => `${i.code ?? ""} ${i.file}`)
+      .join("\n");
+    for (const code of ["missing-game-media", "missing-brand-asset", "placeholder-page"]) {
       expect(all).toContain(code);
     }
+    // W06: the game page template is implemented and awaits owner approval (was a prototype).
+    expect(all).toContain("page-pending-approval src/lib/config/routes.ts");
   });
 
   it("upgrades unreferenced public files to release blockers", () => {
@@ -87,7 +98,11 @@ describe("URL continuity versus resource readiness", () => {
 describe("permanent legal URLs and redirects", () => {
   const permanent = (paths: string[]) =>
     fx.write("content/settings/permanent-routes.json", {
-      routes: paths.map((path) => ({ path, reason: "test" })),
+      routes: paths.map((path) => ({
+        path,
+        reason: "test",
+        ...(path.startsWith("/games/test-published/") ? { gameId: "test-published" } : {}),
+      })),
     });
 
   it("stay available when a game is unpublished, archived, discontinued or has no platform left", () => {
@@ -126,10 +141,15 @@ describe("permanent legal URLs and redirects", () => {
         .map((i) => i.message)
         .join("\n"),
     ).toMatch(/not an equivalent privacy resource/);
+    // W04-R01: the website-wide policy does not automatically cover a game.
     fx.write("content/settings/redirects.json", {
       redirects: [{ source: "/games/test-published/privacy", destination: "/privacy", permanent: true }],
     });
-    expect(failing(fx.load())).toEqual([]);
+    expect(
+      failing(fx.load())
+        .map((i) => i.message)
+        .join("\n"),
+    ).toMatch(/redirected to the website-wide "\/privacy"/);
   });
 
   it("do not allow an account-deletion URL to be redirected to a site page", () => {
@@ -147,7 +167,7 @@ describe("permanent legal URLs and redirects", () => {
       failing(fx.load())
         .map((i) => i.message)
         .join("\n"),
-    ).toMatch(/not an equivalent delete-account resource/);
+    ).toMatch(/redirected to the website-wide "\/support"/);
   });
 });
 

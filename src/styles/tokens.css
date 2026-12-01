@@ -59,6 +59,7 @@
   --zn-container-reading: 45rem; /* 720px */
   --zn-gutter: clamp(1rem, 0.6rem + 2vw, 2rem); /* 16–32px */
   --zn-space-section: clamp(4rem, 2.8rem + 5vw, 8rem); /* 64–128px */
+  --zn-space-section-compact: clamp(3rem, 2.4rem + 2.5vw, 5rem); /* 48–80px (W05) */
   --zn-header-height: 4.5rem;
 
   /* ---- Shape & elevation (restrained) ------------------------------------ */

@@ -14,6 +14,7 @@ import type {
   HomepageContent,
   LegalDocument,
   NavigationSettings,
+  PortfolioContent,
   SiteSettings,
 } from "@/types/content";
 import type { SitemapEntry } from "@/lib/content/public-access";
@@ -32,6 +33,10 @@ export function getFeatureFlags(): FeatureSettings {
 
 export function getHomepageContent(): HomepageContent {
   return getContent().home();
+}
+
+export function getPortfolioContent(): PortfolioContent {
+  return getContent().portfolio();
 }
 
 export function getCompanyPage(id: CompanyPageId): CompanyPage {

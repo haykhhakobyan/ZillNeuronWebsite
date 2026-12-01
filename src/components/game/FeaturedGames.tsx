@@ -7,25 +7,23 @@ import type { Game } from "@/types/content";
 interface FeaturedGamesProps {
   games: readonly Game[];
   title?: string;
-  description?: string;
 }
 
 /**
  * Featured games section. Hidden when empty. One game → spotlight layout;
  * several games → card grid (supports future portfolio growth).
  */
-export function FeaturedGames({ games, title = "Featured game", description }: FeaturedGamesProps) {
+export function FeaturedGames({ games, title = "Featured game" }: FeaturedGamesProps) {
   if (games.length === 0) return null;
   const [first] = games;
   return (
-    <Section labelledBy="featured-games-heading">
+    <Section labelledBy="featured-games-heading" spacing="compact">
       <SectionHeading
         id="featured-games-heading"
         eyebrow="Our games"
         title={games.length > 1 ? "Featured games" : title}
-        description={description}
       />
-      <div className="mt-10 sm:mt-12">
+      <div className="mt-8 sm:mt-10">
         {games.length === 1 && first ? (
           <GameSpotlight game={first} />
         ) : (

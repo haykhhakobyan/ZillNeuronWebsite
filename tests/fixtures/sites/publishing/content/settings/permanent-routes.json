@@ -14,19 +14,23 @@
     },
     {
       "path": "/games/fx-unpublished/privacy",
-      "reason": "Store listing privacy URL (fixture)"
+      "reason": "Store listing privacy URL (fixture)",
+      "gameId": "fx-unpublished"
     },
     {
       "path": "/games/fx-unpublished/delete-account",
-      "reason": "Account deletion URL (fixture)"
+      "reason": "Account deletion URL (fixture)",
+      "gameId": "fx-unpublished"
     },
     {
       "path": "/games/fx-old-name/privacy",
-      "reason": "Privacy URL published before the slug rename (fixture)"
+      "reason": "Privacy URL published before the slug rename (fixture)",
+      "gameId": "fx-rename-test"
     },
     {
       "path": "/games/fx-renamed/privacy",
-      "reason": "Privacy URL after the slug rename (fixture)"
+      "reason": "Privacy URL after the slug rename (fixture)",
+      "gameId": "fx-rename-test"
     }
   ]
 }

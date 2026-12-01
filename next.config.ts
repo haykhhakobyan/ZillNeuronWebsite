@@ -51,6 +51,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  /**
+   * Browsers and crawlers also request /favicon.ico directly. Serve the owner-supplied
+   * file from public/brand/ instead of keeping a second copy at the site root.
+   */
+  async rewrites() {
+    return [{ source: "/favicon.ico", destination: "/brand/favicon.ico" }];
+  },
   /** Source-controlled redirects (content/settings/redirects.json), validated before every build. */
   async redirects() {
     return readRedirectsForNextConfig(process.cwd()).map(({ source, destination, permanent }) => ({

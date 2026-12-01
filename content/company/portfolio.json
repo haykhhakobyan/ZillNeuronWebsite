@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/content/portfolio.schema.json",
+  "games": {
+    "eyebrow": "Our games",
+    "title": "Games",
+    "intro": "Explore the games we are creating at ZillNeuron. Each one has its own page with details, platforms and player resources.",
+    "available": {
+      "title": "Available now",
+      "description": "Released games you can download today."
+    },
+    "upcoming": {
+      "title": "In development & upcoming",
+      "description": "Games we are currently building or preparing to release."
+    },
+    "catalogue": {
+      "title": "More Games",
+      "description": "Released games that are not currently available in app stores, including discontinued titles."
+    },
+    "empty": "There are no ZillNeuron games to show yet. Please check back soon."
+  },
+  "upcoming": {
+    "eyebrow": "Games",
+    "title": "Upcoming Games",
+    "intro": "A look at the games we are currently developing or preparing to release. Each game's page shows its current status and planned platforms.",
+    "empty": "There are no announced upcoming games right now.",
+    "emptyLink": {
+      "label": "See all games",
+      "href": "/games"
+    }
+  }
+}

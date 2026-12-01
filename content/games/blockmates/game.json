@@ -7,8 +7,9 @@
   "subtitle": "A mobile logic puzzle game",
   "category": "Mobile logic puzzle",
   "genres": ["Puzzle"],
-  "shortDescription": "Guide several colorful blocks at once, each to its own target, through grid-based logic puzzles that ask you to plan every move.",
-  "gameplay": "Blockmates is a portrait, grid-based puzzle game. You control multiple colored blocks simultaneously: every move you make applies to all of them, and each block must reach the target that matches its color. Obstacles and the grid itself shape how the blocks travel, so solving a level means thinking several steps ahead. Puzzles grow progressively more challenging as you advance.",
+  "shortDescription": "Move colorful blocks together and guide each one to its matching target. Plan ahead, navigate obstacles and find the most efficient solution.",
+  "gameplay": "In Blockmates, every move matters. One move shifts all of your colored blocks together, and each block must reach the target of its own color. Obstacles and the shape of the board change how each block travels, so a move that helps one block can change the path of another. Finding the solution means planning ahead.",
+  "gameplayTitle": "One move. Every block.",
   "developer": "ZillNeuron",
   "publisher": "ZillNeuron",
   "lifecycle": "in-development",
@@ -18,31 +19,121 @@
   "displayOrder": 1,
   "features": [
     {
-      "title": "Move every block at once",
-      "description": "One input moves all of your blocks together, so each move has to work for the whole group."
+      "title": "Move every block together",
+      "description": "One input moves all of your blocks at once, turning simple controls into thoughtful puzzles."
     },
     {
-      "title": "Grid-based logic puzzles",
-      "description": "Obstacles and board layouts turn simple moves into puzzles that reward planning ahead."
+      "title": "Match every color",
+      "description": "Guide each colored block to the target that matches it."
     },
     {
-      "title": "Steps and star ratings",
-      "description": "Each level counts your steps; solve it more efficiently to earn more stars."
+      "title": "Plan around obstacles",
+      "description": "Use the board layout and its obstacles to find the right sequence of moves."
     },
     {
-      "title": "Hints when you are stuck",
-      "description": "Use a hint to get unstuck and keep progressing through the levels."
+      "title": "Improve your solutions",
+      "description": "Replay a level and look for a shorter route than your best."
+    },
+    {
+      "title": "Earn stars",
+      "description": "Solve levels in fewer steps to earn more stars."
+    },
+    {
+      "title": "Get a hint",
+      "description": "Stuck? A hint points you toward the next move."
     }
   ],
   "faq": [],
   "media": {
-    "icon": null,
-    "logo": null,
-    "hero": null,
-    "promo": null,
-    "socialImage": null,
-    "screenshots": [],
-    "placeholderScreenshotCount": 4,
+    "icon": {
+      "src": "/games/blockmates/icon/blockmates-icon.png",
+      "width": 512,
+      "height": 512,
+      "alt": "Blockmates app icon with three colored blocks on paper."
+    },
+    "logo": {
+      "src": "/games/blockmates/logo/blockmates-symbol.png",
+      "width": 1024,
+      "height": 1024,
+      "alt": "Blockmates symbol with three overlapping colored blocks on a hand-drawn grid."
+    },
+    "hero": {
+      "src": "/games/blockmates/artwork/blockmates-portrait-key-art.webp",
+      "width": 1080,
+      "height": 1920,
+      "alt": "Blockmates title and a real portrait gameplay screen showing level 20."
+    },
+    "promo": {
+      "src": "/games/blockmates/artwork/blockmates-featured-game.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Blockmates logo beside an authentic level 17 gameplay screen."
+    },
+    "socialImage": {
+      "src": "/games/blockmates/artwork/blockmates-social.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "Blockmates: Logic Puzzle branding beside a cropped authentic level 20 board."
+    },
+    "screenshots": [
+      {
+        "src": "/games/blockmates/screenshots/01-level-17-three-blocks.webp",
+        "width": 1080,
+        "height": 1920,
+        "alt": "Level 17 with red, blue and yellow blocks, three colored targets and two obstacles.",
+        "order": 1
+      },
+      {
+        "src": "/games/blockmates/screenshots/02-level-02-two-blocks.webp",
+        "width": 1080,
+        "height": 1920,
+        "alt": "Level 2 with red and blue blocks and their matching targets.",
+        "order": 2
+      },
+      {
+        "src": "/games/blockmates/screenshots/03-level-05-obstacles.webp",
+        "width": 1080,
+        "height": 1920,
+        "alt": "Level 5 with red and blue blocks, their targets and a group of shaded obstacle cells.",
+        "order": 3
+      },
+      {
+        "src": "/games/blockmates/screenshots/04-level-20-three-blocks.webp",
+        "width": 1080,
+        "height": 1920,
+        "alt": "Level 20 with three colored blocks and matching targets around obstacles.",
+        "order": 4
+      },
+      {
+        "src": "/games/blockmates/screenshots/05-level-25-advanced.webp",
+        "width": 1080,
+        "height": 1920,
+        "alt": "Level 25 with red, blue and green blocks and a vertical line of obstacles in the middle of the board.",
+        "order": 5
+      },
+      {
+        "src": "/games/blockmates/screenshots/06-level-06-hint.webp",
+        "width": 1080,
+        "height": 1920,
+        "alt": "Level 6 showing a right-pointing hint arrow above the puzzle grid.",
+        "order": 6
+      },
+      {
+        "src": "/games/blockmates/screenshots/07-level-29-result.webp",
+        "width": 1080,
+        "height": 1920,
+        "alt": "Level 29 result dialog showing one earned star, step counts and the Next button.",
+        "order": 7
+      },
+      {
+        "src": "/games/blockmates/screenshots/08-level-selection.webp",
+        "width": 1080,
+        "height": 1920,
+        "alt": "Level selection grid showing completed levels, star ratings and locked levels.",
+        "order": 8
+      }
+    ],
+    "placeholderScreenshotCount": 0,
     "trailer": null
   },
   "platforms": [
@@ -57,5 +148,7 @@
     "sections": ["gameplay", "features", "screenshots"]
   },
   "accountDeletionApplicable": true,
-  "seo": {}
+  "seo": {
+    "description": "Move colorful blocks together, match their targets and solve thoughtful grid-based puzzles in Blockmates: Logic Puzzle."
+  }
 }

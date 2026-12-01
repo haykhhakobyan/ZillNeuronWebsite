@@ -14,10 +14,6 @@
           "href": "/games"
         },
         {
-          "label": "Available Games",
-          "href": "/games#available"
-        },
-        {
           "label": "Upcoming Games",
           "href": "/games/upcoming"
         }
@@ -38,16 +34,20 @@
   ],
   "footer": [
     {
+      "label": "Home",
+      "href": "/"
+    },
+    {
       "label": "Games",
       "href": "/games"
     },
     {
-      "label": "About Us",
-      "href": "/about"
+      "label": "Upcoming Games",
+      "href": "/games/upcoming"
     },
     {
-      "label": "Contact",
-      "href": "/contact"
+      "label": "About Us",
+      "href": "/about"
     }
   ]
 }

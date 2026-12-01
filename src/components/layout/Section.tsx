@@ -16,6 +16,8 @@ interface SectionProps {
   id?: string;
   tone?: SectionTone;
   size?: ContainerSize;
+  /** "compact" (48–80px) for short sections such as page bodies under a PageHeader. */
+  spacing?: "default" | "compact";
   className?: string;
   children: ReactNode;
 }
@@ -26,11 +28,16 @@ export function Section({
   id,
   tone = "default",
   size = "content",
+  spacing = "default",
   className,
   children,
 }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cx("section-y", toneClass[tone], className)}>
+    <section
+      id={id}
+      aria-labelledby={labelledBy}
+      className={cx(spacing === "compact" ? "section-y-compact" : "section-y", toneClass[tone], className)}
+    >
       <Container size={size}>{children}</Container>
     </section>
   );

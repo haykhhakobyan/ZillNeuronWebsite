@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import type { GameSubRoute } from "@/lib/config/routes";
 
-const resourceLabels: Record<GameSubRoute, string> = {
+export const resourceLabels: Record<GameSubRoute, string> = {
   support: "Player support",
   privacy: "Privacy Policy",
   terms: "Terms of Use",
@@ -14,17 +14,19 @@ const resourceLabels: Record<GameSubRoute, string> = {
 interface GameResourceLinksProps {
   shortName: string;
   /** Available permanent resources, from getGameResourceLinks(). */
-  resources: readonly { sub: GameSubRoute; href: string }[];
+  resources: readonly { sub: GameSubRoute; href: string; approved: boolean }[];
 }
 
 /**
  * Permanent per-game support and legal links. Always rendered on a game page
- * (not configurable by appearance settings or feature flags).
+ * (not configurable by appearance settings or feature flags). A document that is
+ * still a placeholder is labelled "In preparation", as in the company support hub,
+ * so the page never implies a finished policy or an operational process.
  */
 export function GameResourceLinks({ shortName, resources }: GameResourceLinksProps) {
   if (resources.length === 0) return null;
   return (
-    <Section labelledBy="game-resources-heading" tone="secondary">
+    <Section labelledBy="game-resources-heading" tone="secondary" spacing="compact">
       <SectionHeading
         id="game-resources-heading"
         title="Support & legal"
@@ -35,10 +37,17 @@ export function GameResourceLinks({ shortName, resources }: GameResourceLinksPro
           <li key={resource.href}>
             <Link
               href={resource.href}
-              className="flex min-h-14 items-center justify-between gap-4 rounded-md border-2 border-border-strong bg-surface px-5 py-3 text-body font-semibold text-text hover:bg-bg"
+              className="group flex min-h-14 items-center justify-between gap-4 rounded-md border border-border-strong bg-surface px-5 py-3 text-body font-semibold text-text hover:bg-bg"
             >
-              {`${shortName} ${resourceLabels[resource.sub]}`}
-              <ArrowRightIcon size={18} />
+              <span className="group-hover:underline group-hover:underline-offset-4">{`${shortName} ${resourceLabels[resource.sub]}`}</span>
+              <span className="flex shrink-0 items-center gap-3">
+                {resource.approved ? null : (
+                  <span className="rounded-full border border-placeholder-border px-2.5 py-0.5 text-caption font-normal text-text-muted">
+                    In preparation
+                  </span>
+                )}
+                <ArrowRightIcon size={18} className="text-link" />
+              </span>
             </Link>
           </li>
         ))}

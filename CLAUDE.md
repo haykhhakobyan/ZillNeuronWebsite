@@ -10,9 +10,10 @@ Official website of **ZillNeuron** (independent game studio, `zillneuron.com`). 
 
 Delivery is milestone-based; **each milestone needs explicit owner approval before the next starts.** Roadmap: `docs/roadmap.md`.
 
-- W01 Architecture — approved · W02 Foundation & design system — delivered (visual approval pending) · W03 File-based content — conditionally accepted
-- **W04 Data-driven game publishing — current**
-- W05 Public company pages · W06 Reusable game pages & Blockmates · W07 Legal, support & account deletion · W08 Quality, security, performance & SEO · W09 Hosting, domain & business email · W10 Final end-to-end validation
+- W01 Architecture — approved · W02 Foundation & design system — delivered (visual approval pending) · W03 File-based content — technically accepted · W04 Data-driven game publishing — conditionally accepted
+- W05 Public company pages — implemented, technically accepted (owner visual and copy approval pending)
+- **W06 Reusable game pages & Blockmates — current** (implemented; awaiting owner visual and copy approval)
+- W07 Legal, support & account deletion · W08 Quality, security, performance & SEO · W09 Hosting, domain & business email · W10 Final end-to-end validation
 
 ## Architecture — do not change without owner approval
 
@@ -44,7 +45,7 @@ Delivery is milestone-based; **each milestone needs explicit owner approval befo
 - **Never build a filesystem path from a URL parameter.** Resolve slugs against the validated, discovered entries.
 - Visibility logic lives only in `src/lib/data/visibility.ts`. Lifecycle ≠ publication ≠ archived ≠ platform status. Store actions need `live` + URL + `storeUrlConfirmed` and a non-discontinued game. Docs: `docs/game-publishing.md`.
 - After changing `src/lib/content/schemas.ts`, run `pnpm content:schema` (validation fails while generated schemas are stale).
-- `pnpm build` is the only supported build (validate → next build → output check). Release readiness (`pnpm content:validate:release`) is expected to fail until W05–W07; do not "fix" it by weakening checks.
+- `pnpm build` is the only supported build (validate → next build → output check). Release readiness (`pnpm content:validate:release`) is expected to fail until W07–W10 and owner approvals; do not "fix" it by weakening checks.
 - Legal/support routes must not depend on the promotional page being published (game layout uses the game _shell_).
 - Markdown is ordinary Markdown + GFM: **no MDX, raw HTML, images, iframes or unsafe URL schemes**.
 - `public/` may contain only publicly intended media. No confidential screenshots or unannounced artwork — a private repository is not confidentiality.
@@ -94,3 +95,23 @@ See `docs/security.md`. Highlights: no secrets in Git (`.env*` except `.env.exam
 - Do not delete history, reset unrelated changes, force-push, push or create remotes without authorization.
 - Respect milestone boundaries; do not start the next milestone without owner approval.
 - Run meaningful validation (`pnpm check`, plus `pnpm test:e2e` at milestone end) and report honestly, including anything not executed.
+
+## W05 conventions (company pages)
+
+- Company pages use `PageHeader` (one `h1`, one teal eyebrow, lead) and `Section spacing="compact"`; reading pages use `SectionHeading size="compact"` and `Markdown variant="editorial"`.
+- Page text comes from content: `content/company/home.json`, `portfolio.json`, `about.md`, `support.md`, `contact.json`. Only structural UI labels (e.g. "Game support", "Email") live in code.
+- Page approval is explicit: company pages have `status: pending-approval` and `/`, `/games`, `/games/upcoming` have `readiness: "pending-approval"` until the owner approves. Never switch them to `published` / `ready` yourself.
+- Never show an email/contact action unless the address is `verified: true` in `contact.json`.
+- The support hub is generated (`getSupportDirectory`): never hard-code games; drafts are never named.
+- Per-game permanent legal URLs carry `gameId` (W04-R01); a pre-release game can never have a live store link (W04-R02).
+- The logo is never repeated in the hero, never drawn in CSS/SVG and never substituted. The approved exports in `public/brand/` are registered in `src/lib/config/brand-assets.ts` and rendered unchanged (fixed height, automatic width); `pnpm content:validate` checks them. Never edit, optimise or re-export these files.
+
+## W06 conventions (game pages)
+
+- Every game uses the one template in `src/app/(site)/games/[slug]/page.tsx`. Never add a page, component branch or CSS for an individual game; differences come from `game.json` (copy, media, `appearance.sections`) and a theme preset.
+- The game `h1` is always text. Artwork keeps its own aspect ratio (frames use the file's `width`/`height`); never crop, stretch, recolor, re-export or generate game media, screenshots, logos or wordmarks.
+- Gallery screenshots are authentic captures only (never store marketing composites); alt text must describe what the capture shows.
+- The original Blockmates `MainBackground` texture is used only inside the approved app icon — never as a website background.
+- Store links appear only through `storeActions()` (released + live + `storeUrlConfirmed`). No store badge artwork until a production listing exists.
+- `gamePageReadiness` is `pending-approval`; only the owner's approval changes it to `ready`.
+- Supplied media-package documents live in `docs/media/` (Prettier-ignored, verbatim), never in `public/`.

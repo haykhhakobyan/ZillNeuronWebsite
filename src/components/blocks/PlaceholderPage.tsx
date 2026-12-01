@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ReadingLayout } from "@/components/layout/ReadingLayout";
+import { Notice } from "@/components/ui/Notice";
 
 interface PlaceholderPageProps {
   title: string;
@@ -17,16 +18,12 @@ interface PlaceholderPageProps {
 export function PlaceholderPage({ title, eyebrow, plannedMilestone, children }: PlaceholderPageProps) {
   return (
     <ReadingLayout eyebrow={eyebrow} title={title}>
-      <div
-        role="note"
-        className="rounded-lg border-2 border-dashed border-placeholder-border bg-placeholder-bg p-6"
-      >
-        <p className="text-label uppercase tracking-[0.08em] text-text">Development placeholder</p>
-        <p className="mt-2 text-body text-text-secondary">
+      <Notice title="Development placeholder">
+        <p>
           This page is reserved at its permanent address. Its content has not been written or approved yet and
           is planned for milestone {plannedMilestone}.
         </p>
-      </div>
+      </Notice>
       {children}
     </ReadingLayout>
   );

@@ -48,7 +48,8 @@ from another product or write it yourself without approval.
 8. Preview: `.env.local` with `ZN_PREVIEW_DRAFTS=true`, then `pnpm dev`.
 9. Publish only after approval: `"publication": "published"`, choose the
    `lifecycle`, optionally `"featured": true`, add the permanent URLs to
-   `content/settings/permanent-routes.json`, run `pnpm check`, commit.
+   `content/settings/permanent-routes.json` (each with `"gameId"` = the
+   game's `internalId`), run `pnpm check`, commit.
 
 ## Platform examples
 

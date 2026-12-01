@@ -51,6 +51,8 @@ export interface CompanyInformation {
   socialLinks: LinkItem[];
   /** Legal entity lines — only after company registration (planned Jan 2027). */
   legalLines: string[];
+  /** Short studio description shown in the footer brand area. */
+  description?: string;
 }
 
 export interface SeoMetadata {
@@ -107,11 +109,9 @@ export interface HomepageContent {
   hero: {
     eyebrow: string;
     intro: string;
-    genres: string[];
     primaryAction: LinkItem;
     secondaryAction?: LinkItem;
   };
-  featuredGames: { description?: string };
   about: {
     eyebrow: string;
     title: string;
@@ -122,8 +122,41 @@ export interface HomepageContent {
   };
 }
 
-/** "placeholder": reserved permanent page, content not written/approved yet. */
-export type PageStatus = "placeholder" | "published";
+/** A collection section on the Games portfolio page. */
+export interface PortfolioSectionText {
+  title: string;
+  description?: string;
+}
+
+/** Editable text of the Games portfolio and Upcoming Games pages (content/company/portfolio.json). */
+export interface PortfolioContent {
+  games: {
+    eyebrow?: string;
+    title: string;
+    intro: string;
+    available: PortfolioSectionText;
+    upcoming: PortfolioSectionText;
+    /** Released games without a store action, and discontinued games. */
+    catalogue: PortfolioSectionText;
+    /** Shown only when no game is listed at all. */
+    empty: string;
+  };
+  upcoming: {
+    eyebrow?: string;
+    title: string;
+    intro: string;
+    empty: string;
+    emptyLink: LinkItem;
+  };
+}
+
+/**
+ * Company page status:
+ *  - placeholder:      reserved URL, content not written
+ *  - pending-approval: complete proposed content awaiting owner approval (never indexed)
+ *  - published:        owner-approved
+ */
+export type PageStatus = "placeholder" | "pending-approval" | "published";
 
 export type CompanyPageId = "about" | "support";
 
@@ -134,6 +167,10 @@ export interface CompanyPage {
   status: PageStatus;
   /** Shown on placeholder pages, e.g. "W05". */
   plannedMilestone?: string;
+  /** Small label above the page title. */
+  eyebrow?: string;
+  /** Introductory paragraph shown in the page header. */
+  lead?: string;
   body: MarkdownContent | null;
 }
 
@@ -150,6 +187,9 @@ export interface ContactInformation {
   status: PageStatus;
   plannedMilestone?: string;
   intro: string;
+  eyebrow?: string;
+  /** Pointer to game support (shown whatever the mailbox state). */
+  supportPrompt?: { title: string; body: string; link: LinkItem };
   /** Only addresses marked verified in content are ever exposed. */
   addresses: ContactAddress[];
 }
@@ -291,6 +331,8 @@ export interface Game {
   /** Public release date (YYYY-MM-DD), only once officially announced. */
   releaseDate?: string;
   gameplay: string;
+  /** Gameplay section heading; the page falls back to "How it plays". */
+  gameplayTitle?: string;
   features: GameFeature[];
   faq: GameFaq[];
   media: GameMedia;

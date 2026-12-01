@@ -54,3 +54,6 @@ export async function getPublicGameSlugs(): Promise<string[]> {
 export async function getResourceGameSlugs(sub: GameSubRoute): Promise<string[]> {
   return getContent().resourceGameSlugs(sub);
 }
+
+/** Games listed in the company support hub (any non-draft game with a public resource). */
+export const getSupportDirectory = cache(async () => getContent().supportDirectory());

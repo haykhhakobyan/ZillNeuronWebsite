@@ -18,17 +18,63 @@
       "type": "string",
       "enum": [
         "placeholder",
+        "pending-approval",
         "published"
-      ]
+      ],
+      "description": "placeholder: reserved URL, no content yet. pending-approval: complete proposed content awaiting owner approval (never indexed). published: owner-approved."
     },
     "plannedMilestone": {
       "type": "string",
       "maxLength": 20
     },
+    "eyebrow": {
+      "type": "string",
+      "maxLength": 40
+    },
     "intro": {
       "type": "string",
       "minLength": 1,
       "maxLength": 600
+    },
+    "supportPrompt": {
+      "description": "Pointer to game support, shown whatever the mailbox state.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "link": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "href": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "href"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "title",
+        "body",
+        "link"
+      ],
+      "additionalProperties": false
     },
     "addresses": {
       "type": "array",

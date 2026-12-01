@@ -36,21 +36,21 @@ A clean `pnpm install --frozen-lockfile` showed no warnings (verified 2026-11-30
 
 ## Commands
 
-| Command                             | Purpose                                                              |
-| ----------------------------------- | -------------------------------------------------------------------- |
-| `pnpm dev`                          | Dev server, port 3000                                                |
-| `pnpm content:validate`             | Validate `content/` and `public/` (exit 1 on blocking issues)        |
-| `pnpm content:validate:release`     | Stricter launch-readiness check (fails until W05–W07 content exists) |
-| `pnpm content:schema`               | Regenerate `schemas/content/*.schema.json` from the Zod schemas      |
-| `pnpm content:new-game <slug>`      | Create a draft game from `templates/game/`                           |
-| `pnpm build` / `pnpm start`         | Validate → production build → leak check / serve it                  |
-| `pnpm content:check-build`          | Scan `.next/` for draft, placeholder or unverified text              |
-| `pnpm typecheck`                    | `tsc --noEmit` (strict, `noUncheckedIndexedAccess`)                  |
-| `pnpm lint`                         | ESLint                                                               |
-| `pnpm format` / `pnpm format:check` | Prettier write / verify                                              |
-| `pnpm test` / `pnpm test:watch`     | Vitest unit tests                                                    |
-| `pnpm test:e2e`                     | Playwright + axe against a production build on port 3100             |
-| `pnpm check`                        | typecheck → lint → format → content → unit → build (CI)              |
+| Command                             | Purpose                                                                                 |
+| ----------------------------------- | --------------------------------------------------------------------------------------- |
+| `pnpm dev`                          | Dev server, port 3000                                                                   |
+| `pnpm content:validate`             | Validate `content/` and `public/` (exit 1 on blocking issues)                           |
+| `pnpm content:validate:release`     | Stricter launch-readiness check (fails until W07–W10 work and owner approvals are done) |
+| `pnpm content:schema`               | Regenerate `schemas/content/*.schema.json` from the Zod schemas                         |
+| `pnpm content:new-game <slug>`      | Create a draft game from `templates/game/`                                              |
+| `pnpm build` / `pnpm start`         | Validate → production build → leak check / serve it                                     |
+| `pnpm content:check-build`          | Scan `.next/` for draft, placeholder or unverified text                                 |
+| `pnpm typecheck`                    | `tsc --noEmit` (strict, `noUncheckedIndexedAccess`)                                     |
+| `pnpm lint`                         | ESLint                                                                                  |
+| `pnpm format` / `pnpm format:check` | Prettier write / verify                                                                 |
+| `pnpm test` / `pnpm test:watch`     | Vitest unit tests                                                                       |
+| `pnpm test:e2e`                     | Playwright + axe against a production build on port 3100                                |
+| `pnpm check`                        | typecheck → lint → format → content → unit → build (CI)                                 |
 
 ## Code organization
 
@@ -60,16 +60,16 @@ scripts/                 validate-content, check-build-output, generate-content-
 schemas/content/         generated JSON Schemas (do not edit; Prettier-ignored)
 templates/game/          new-game template (outside discovery)
 src/app/(site)/          routes (Server Components); layout.tsx is the public root layout
-src/components/layout/   Container, Section, SiteHeader, SiteFooter, navigation, SkipLink, BrandLogo, ReadingLayout, PrototypeNotice, DraftPreviewNotice
-src/components/ui/       Button/ButtonLink, TextLink, SectionHeading, StatusBadge, Card, ResponsiveImage, AssetPlaceholder, icons
-src/components/game/     GameCard, GameSpotlight, GameHero, GameStatus, PlatformBadges, FeaturedGames, UpcomingGames, GameFeatureSection, GameDescriptionSection, GameFaqSection, ScreenshotGallery, GameResourceLinks
-src/components/blocks/   HomeHero, AboutIntro, PlaceholderPage, ResourceDocumentView
+src/components/layout/   PageHeader, Container, Section, SiteHeader, SiteFooter, navigation, SkipLink, BrandLogo, ReadingLayout, PrototypeNotice, DraftPreviewNotice
+src/components/ui/       LinkCard, Notice, Button/ButtonLink, TextLink, SectionHeading, StatusBadge, Card, ResponsiveImage, AssetPlaceholder, icons
+src/components/game/     GameGrid, GameCard, GameSpotlight, GameHero, GameplaySection, GameStatus, PlatformBadges, FeaturedGames, UpcomingGames, GameFeatureSection, GameDescriptionSection, GameFaqSection, ScreenshotGallery (client), GameResourceLinks
+src/components/blocks/   HomeHero, AboutIntro, SupportDirectory, PlaceholderPage, ResourceDocumentView
 src/components/content/  Markdown (safe renderer for validated Markdown)
 src/lib/content/         file-based provider: schemas, markdown, url-rules, load (validation + discovery), public-access, issues, redirect-file, roots, release, repository-checks, json-schemas, scaffold
 src/lib/data/            public data boundary (server-only): content.ts, games.ts, site.ts; visibility.ts (rules)
 src/lib/pages/           shared route logic (game resource routes)
 src/lib/config/          brand constants, navigation helpers, routes, reserved slugs, env flags, brand assets, contrast pairs
-src/lib/utilities/       metadata, contrast, CSS token parser, cx
+src/lib/utilities/       metadata, media (aspect ratio helpers), contrast, CSS token parser, cx
 src/styles/, src/themes/ tokens, themes, fonts, theme registry
 src/types/content.ts     storage-independent domain model
 tests/unit               Vitest (fixtures built by tests/support/content-fixture.ts)
@@ -105,9 +105,17 @@ tests/fixtures/sites/    fixture content for ZN_FIXTURE_SITE builds (fictional T
 
 None are required. Optional flags (see `.env.example`): `ZN_ALLOW_INDEXING`, `ZN_ENABLE_DEV_ROUTES`, `ZN_HIDE_PROTOTYPE_NOTICE`, `ZN_PREVIEW_DRAFTS` (local draft preview, `pnpm dev` only). Tests only: `ZN_FIXTURE_SITE=publishing` (set automatically by `pnpm test:e2e`; never on a deployment).
 
+**First `pnpm test:e2e` on a new machine (including Windows):** Playwright needs its own Chromium build. Run once, in Command Prompt in the project folder: `pnpm exec playwright install chromium` (a per-user download into `%LOCALAPPDATA%\ms-playwright`, no administrator rights, no system-wide install). Without it every browser test fails with "Executable doesn't exist … chrome-headless-shell.exe" — this is what happened on the owner's PC after W04. Alternatively point `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` at an installed Chrome.
+
 `pnpm test:e2e` builds two production sites in parallel (`.next/` and `.next-fixture/`). Next.js rewrites `next-env.d.ts` on every build or dev start, so after the tests it may reference `.next-fixture/types`; running `pnpm dev` or `pnpm build` restores it. The file is git-ignored. Put local overrides in `.env.local` (git-ignored). Any future secret is server-only and validated in `src/lib/config/env.ts`.
 
 ## Git
 
 - Default branch `main`. Line endings normalized to LF (`.gitattributes`).
 - Never commit `.env*` (except `.env.example`), keys, tokens, Unity credentials, private testing links, confidential media or unannounced project material. The `Claude outputs/` folder (planning reports) is git-ignored.
+
+## W06 notes
+
+- Template components can be unit-tested by rendering them to static HTML (`react-dom/server` `renderToStaticMarkup` + `createElement`, see `tests/unit/game-page-template.test.ts`) with fixture `Game` objects — no fixture media files are needed.
+- Browser tests for the game page: `tests/e2e/game-page.spec.ts` (hero, gallery strip and viewer, metadata, corporate integration, six widths). Lazy gallery images load only when scrolled into view horizontally; tests and capture scripts scroll the strip first.
+- Lighthouse is not a dependency; W06 ran 12.8.2 from a folder outside the project (median of three runs per page).

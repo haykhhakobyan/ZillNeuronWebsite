@@ -19,7 +19,12 @@ const release = process.argv.includes("--release");
 const root = path.resolve(import.meta.dirname, "..");
 const started = performance.now();
 const roots = resolveContentRoots(root);
-const result = loadContent({ contentDir: roots.contentDir, publicDir: roots.publicDir, projectRoot: root });
+const result = loadContent({
+  contentDir: roots.contentDir,
+  publicDir: roots.publicDir,
+  projectRoot: root,
+  ignorePublicGameFolders: roots.realSitePublicGames,
+});
 const issues = [
   ...result.issues,
   ...checkRepository(root),

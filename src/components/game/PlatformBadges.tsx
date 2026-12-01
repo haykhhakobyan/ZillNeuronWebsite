@@ -1,6 +1,6 @@
-import { storeActions } from "@/lib/data/visibility";
+import { presentedPlatformStatus, storeActions } from "@/lib/data/visibility";
 import { cx } from "@/lib/utilities/cx";
-import type { GameLifecycle, GamePlatform, PlatformId, PlatformStatus } from "@/types/content";
+import type { Game, GamePlatform, PlatformId, PlatformStatus } from "@/types/content";
 
 export const platformNames: Record<PlatformId, string> = {
   android: "Android",
@@ -24,26 +24,29 @@ export function visiblePlatforms(platforms: readonly GamePlatform[]): GamePlatfo
 }
 
 interface PlatformBadgesProps {
-  platforms: readonly GamePlatform[];
-  /** Needed to offer store actions; without it the list is informational only. */
-  lifecycle?: GameLifecycle;
+  /** Lifecycle and platforms decide what each platform is presented as. */
+  game: Pick<Game, "lifecycle" | "platforms">;
+  /**
+   * Render store links for platforms with an active store action. Only the game hero
+   * does this; cards and the spotlight are wholly clickable and stay informational.
+   */
+  storeLinks?: boolean;
   /** Used in the accessible name of store links. */
   gameName?: string;
   className?: string;
 }
 
 /**
- * Text-based platform availability. A platform links to its store only when
- * storeActions() allows it: "live", a store URL the owner confirmed, and a game
- * that is not discontinued. Official badge artwork replaces the text in W06.
- * Never rendered for unreleased platforms or private testing tracks.
+ * Text-based platform availability. A platform reads "Available" (and can link to its
+ * store) only when storeActions() allows it: a released game, a "live" platform and a
+ * store URL the owner confirmed. Otherwise the status is presented consistently with the
+ * game's lifecycle (presentedPlatformStatus). Official badge artwork replaces the text
+ * in W06. Never rendered for hidden platforms or private testing tracks.
  */
-export function PlatformBadges({ platforms, lifecycle, gameName, className }: PlatformBadgesProps) {
-  const shown = visiblePlatforms(platforms);
+export function PlatformBadges({ game, storeLinks = false, gameName, className }: PlatformBadgesProps) {
+  const shown = visiblePlatforms(game.platforms);
   if (shown.length === 0) return null;
-  const actionable = new Set(
-    lifecycle ? storeActions({ lifecycle, platforms: [...platforms] }).map((p) => p.platform) : [],
-  );
+  const actionable = new Set(storeLinks ? storeActions(game).map((p) => p.platform) : []);
   return (
     <ul aria-label="Platform availability" className={cx("flex flex-wrap gap-2", className)}>
       {shown.map((p) => (
@@ -66,9 +69,7 @@ export function PlatformBadges({ platforms, lifecycle, gameName, className }: Pl
           <span aria-hidden="true" className="text-text-muted">
             ·
           </span>
-          <span className="text-text-secondary">
-            {statusText[p.status as Exclude<PlatformStatus, "hidden">]}
-          </span>
+          <span className="text-text-secondary">{statusText[presentedPlatformStatus(game, p)]}</span>
         </li>
       ))}
     </ul>

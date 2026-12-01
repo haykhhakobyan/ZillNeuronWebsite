@@ -65,6 +65,11 @@
       "type": "string",
       "maxLength": 2000
     },
+    "gameplayTitle": {
+      "description": "Heading of the gameplay section, e.g. \"One move. Every block.\" Defaults to \"How it plays\".",
+      "type": "string",
+      "maxLength": 60
+    },
     "developer": {
       "type": "string",
       "minLength": 1,
@@ -174,6 +179,7 @@
       "properties": {
         "icon": {
           "default": null,
+          "description": "Square app icon (e.g. 512 × 512). Shown in the game hero, game cards and the support hub.",
           "anyOf": [
             {
               "type": "object",
@@ -213,6 +219,7 @@
         },
         "logo": {
           "default": null,
+          "description": "Transparent logo mark or symbol. Shown beside the gameplay section; the page heading always stays text.",
           "anyOf": [
             {
               "type": "object",
@@ -252,6 +259,7 @@
         },
         "hero": {
           "default": null,
+          "description": "Hero key art (portrait or landscape). Its own aspect ratio is kept; never cropped.",
           "anyOf": [
             {
               "type": "object",
@@ -291,6 +299,7 @@
         },
         "promo": {
           "default": null,
+          "description": "Promotional artwork for the homepage spotlight and game cards (e.g. 1600 × 1200, 4:3).",
           "anyOf": [
             {
               "type": "object",
@@ -330,6 +339,7 @@
         },
         "socialImage": {
           "default": null,
+          "description": "Social sharing image for this game page (1200 × 630).",
           "anyOf": [
             {
               "type": "object",

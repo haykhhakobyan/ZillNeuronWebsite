@@ -5,12 +5,15 @@
  *  - local-only folders (confidential/, private-assets/, .next-fixture/) are
  *    excluded from Git and from Vercel CLI uploads;
  *  - no file from a local confidential folder has been copied into content/
- *    or public/ (byte-identical match).
+ *    or public/ (byte-identical match);
+ *  - every registered brand asset (logos, icons) exists in public/, matches its
+ *    declared size or aspect ratio, and SVGs contain no active or external content (W05).
  */
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import type { ContentIssue } from "@/lib/content/issues";
+import { brandAssets, brandIcons, type BrandAsset } from "@/lib/config/brand-assets";
 import { schemaDefinitions, staleJsonSchemas } from "@/lib/content/json-schemas";
 
 export const LOCAL_ONLY_DIRS = ["confidential", "private-assets"] as const;
@@ -106,6 +109,100 @@ export function checkRepository(projectRoot: string): ContentIssue[] {
           );
         }
       }
+    }
+  }
+  issues.push(...checkBrandAssets(projectRoot));
+  return issues;
+}
+
+/** Intrinsic size of an SVG (viewBox) or PNG (IHDR), or null if unreadable. */
+export function intrinsicSize(file: string): { width: number; height: number } | null {
+  const bytes = fs.readFileSync(file);
+  if (file.endsWith(".png")) {
+    if (bytes.length < 24 || bytes.toString("ascii", 12, 16) !== "IHDR") return null;
+    return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
+  }
+  if (file.endsWith(".svg")) {
+    const viewBox = /<svg\b[^>]*\bviewBox="([^"]+)"/.exec(bytes.toString("utf8"))?.[1];
+    const parts = viewBox
+      ?.trim()
+      .split(/[\s,]+/)
+      .map(Number);
+    if (!parts || parts.length !== 4 || !(parts[2]! > 0) || !(parts[3]! > 0)) return null;
+    return { width: parts[2]!, height: parts[3]! };
+  }
+  return null;
+}
+
+/** Elements and attributes that would make an SVG active or load something else. */
+const UNSAFE_SVG =
+  /<script\b|<foreignObject\b|<iframe\b|<image\b|\son[a-z]+\s*=|(?:xlink:)?href\s*=\s*["'](?!#)|url\(\s*["']?(?!#)/i;
+
+export function checkBrandAssets(
+  projectRoot: string,
+  assets: Record<string, BrandAsset | null> = brandAssets,
+  icons: Record<string, { src: string; width?: number; height?: number }> = brandIcons,
+): ContentIssue[] {
+  const issues: ContentIssue[] = [];
+  const file = "src/lib/config/brand-assets.ts";
+  const error = (entity: string, message: string, fix: string) =>
+    issues.push({ severity: "error", file, entity, message, fix, code: "brand-asset" });
+
+  const entries: [string, { src: string; width?: number; height?: number }, boolean][] = [
+    ...Object.entries(assets).flatMap(([key, asset]) =>
+      asset ? [[key, asset, true] as [string, BrandAsset, boolean]] : [],
+    ),
+    ...Object.entries(icons).map(
+      ([key, icon]) => [`icon:${key}`, icon, false] as [string, typeof icon, boolean],
+    ),
+  ];
+  for (const [key, asset, ratioOnly] of entries) {
+    if (!/^\/brand\/[a-z0-9][a-z0-9@._-]*\.(?:svg|png|ico)$/.test(asset.src)) {
+      error(
+        key,
+        `Brand asset path "${asset.src}" is not a file in /brand/.`,
+        "Use /brand/<lowercase-file-name>.",
+      );
+      continue;
+    }
+    const absolute = path.join(projectRoot, "public", asset.src);
+    if (!fs.existsSync(absolute)) {
+      error(
+        key,
+        `Brand asset not found: public${asset.src}`,
+        "Copy the owner-supplied export there, or correct the path.",
+      );
+      continue;
+    }
+    if (asset.src.endsWith(".svg")) {
+      const text = fs.readFileSync(absolute, "utf8");
+      if (UNSAFE_SVG.test(text)) {
+        error(
+          key,
+          `public${asset.src} contains scripts, event handlers, embedded or external references.`,
+          "Use a plain vector export (paths and shapes only).",
+        );
+      }
+    }
+    if (asset.width === undefined || asset.height === undefined) continue;
+    const actual = intrinsicSize(absolute);
+    if (!actual) {
+      error(
+        key,
+        `Cannot read the size of public${asset.src}.`,
+        "Check that the file is a valid SVG (with viewBox) or PNG.",
+      );
+      continue;
+    }
+    const declared = asset.width / asset.height;
+    const real = actual.width / actual.height;
+    const sizeMismatch = !ratioOnly && (actual.width !== asset.width || actual.height !== asset.height);
+    if (Math.abs(declared - real) / real > 0.002 || sizeMismatch) {
+      error(
+        key,
+        `Declared size ${asset.width}×${asset.height} does not match public${asset.src} (${actual.width}×${actual.height}); the logo would be distorted.`,
+        "Update width/height in src/lib/config/brand-assets.ts to the file's real size or aspect ratio.",
+      );
     }
   }
   return issues;

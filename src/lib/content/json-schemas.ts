@@ -22,6 +22,7 @@ import {
   homeFile,
   navigationFile,
   permanentRoutesFile,
+  portfolioFile,
   siteSettingsFile,
 } from "@/lib/content/schemas";
 
@@ -48,6 +49,12 @@ export const schemaDefinitions: readonly SchemaDefinition[] = [
     title: "Homepage content",
     schema: homeFile,
     fileMatch: ["content/company/home.json"],
+  },
+  {
+    name: "portfolio.schema.json",
+    title: "Games portfolio and Upcoming Games page text",
+    schema: portfolioFile,
+    fileMatch: ["content/company/portfolio.json"],
   },
   {
     name: "contact.schema.json",

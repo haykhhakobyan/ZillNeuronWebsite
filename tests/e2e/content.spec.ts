@@ -4,8 +4,10 @@ import { expect, test } from "@playwright/test";
 test.describe("file-based content", () => {
   test("homepage and navigation come from content files", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByText("Independent game studio")).toBeVisible();
-    await expect(page.getByText("Each ZillNeuron game has its own look and personality")).toBeVisible();
+    await expect(page.getByText("Independent game studio", { exact: true })).toBeVisible();
+    await expect(
+      page.getByText("We create engaging games that bring together thoughtful design"),
+    ).toBeVisible();
     const footer = page.getByRole("contentinfo");
     await expect(footer.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
   });

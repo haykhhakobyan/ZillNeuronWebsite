@@ -5,10 +5,9 @@ import { GameDescriptionSection } from "@/components/game/GameDescriptionSection
 import { GameFaqSection } from "@/components/game/GameFaqSection";
 import { GameFeatureSection } from "@/components/game/GameFeatureSection";
 import { GameHero } from "@/components/game/GameHero";
+import { GameplaySection } from "@/components/game/GameplaySection";
 import { GameResourceLinks } from "@/components/game/GameResourceLinks";
 import { ScreenshotGallery } from "@/components/game/ScreenshotGallery";
-import { Section } from "@/components/layout/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { gamePageReadiness, gamePath } from "@/lib/config/routes";
 import { getGameBySlug, getGameResourceLinks, getPublicGameSlugs } from "@/lib/data/games";
 import { getFeatureFlags } from "@/lib/data/site";
@@ -42,14 +41,7 @@ function renderSection(section: GameSectionId, game: Game, features: FeatureSett
     case "description":
       return <GameDescriptionSection key={section} content={game.fullDescription} />;
     case "gameplay":
-      return game.gameplay ? (
-        <Section key={section} labelledBy="gameplay-heading">
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-            <SectionHeading id="gameplay-heading" eyebrow="Gameplay" title="How it plays" />
-            <p className="text-body-lg text-text-secondary">{game.gameplay}</p>
-          </div>
-        </Section>
-      ) : null;
+      return <GameplaySection key={section} game={game} />;
     case "features":
       return <GameFeatureSection key={section} features={game.features} />;
     case "screenshots": {
@@ -64,6 +56,12 @@ function renderSection(section: GameSectionId, game: Game, features: FeatureSett
   }
 }
 
+/**
+ * The single, content-driven game landing page (W06). Every game uses this template:
+ * hero → the sections listed in appearance.sections, in that order → permanent
+ * support & legal links. Game-specific look comes from the theme preset and media in
+ * game.json — never from per-game code.
+ */
 export default async function GamePage({ params }: { params: Params }) {
   const { slug } = await params;
   const game = await getGameBySlug(slug);

@@ -33,7 +33,8 @@ content/
 │   ├── redirects.json         old URL → new URL
 │   └── permanent-routes.json  URLs that must never break (store listings, legal pages)
 ├── company/
-│   ├── home.json              homepage hero, featured-games text, about intro
+│   ├── home.json              homepage hero and About teaser
+│   ├── portfolio.json         Games portfolio and Upcoming Games page text (W05)
 │   ├── about.md               About page
 │   ├── support.md             Support hub page (game support links are added automatically)
 │   ├── contact.json           Contact page and verified addresses
@@ -49,7 +50,7 @@ content/
         └── delete-account.md  /games/blockmates/delete-account (only if accounts exist)
 ```
 
-Code-defined, **not** content: the company name and slogan, the canonical domain, the mandatory footer links (Support, Privacy Policy, Terms of Use), theme presets and search-engine indexing.
+Code-defined, **not** content: the company name and slogan, the canonical domain, the mandatory footer links (Player Support, Contact, Privacy Policy, Terms of Use), theme presets and search-engine indexing.
 
 ## 3. File conventions
 
@@ -68,7 +69,7 @@ Code-defined, **not** content: the company name and slogan, the canonical domain
 One folder per game; the folder name is the URL slug. Create new games with `pnpm content:new-game <slug>` (or copy `templates/game/`). Every field is described in [game-publishing.md](game-publishing.md) and, while you type, by your editor (§13a). The key fields:
 
 - `internalId` (permanent), `slug` (= folder name), `title`, `shortName`, optional `subtitle`, `category`, `genres`
-- `shortDescription`, `gameplay`, `features`, `faq`, optional `description.md`
+- `shortDescription` (hero introduction, cards and the homepage spotlight), `gameplay` + optional `gameplayTitle` (W06; heading of the gameplay section, default "How it plays"), `features`, `faq`, optional `description.md`
 - `lifecycle` (`in-development` … `released`, `discontinued`) and `publication` (`draft`, `published`, `unpublished`), `archived`, `featured`, `displayOrder`, optional `releaseDate`
 - `platforms` — status per platform; a `live` store link needs `"storeUrlConfirmed": true` after you checked it yourself
 - `media`, `appearance` (theme preset and section order), `accountDeletionApplicable`, `seo` (title/description/social image; canonical URLs cannot be overridden)
@@ -125,38 +126,68 @@ Put approved files in `public/games/<slug>/` (see [asset inventory](asset-invent
 
 ```json
 "media": {
-  "icon": { "src": "/games/blockmates/icon.png", "width": 512, "height": 512, "alt": "Blockmates app icon" },
-  "logo": null,
-  "hero": null,
-  "promo": null,
-  "socialImage": null,
+  "icon": { "src": "/games/blockmates/icon/blockmates-icon.png", "width": 512, "height": 512, "alt": "Blockmates app icon with three colored blocks on paper." },
+  "logo": { "src": "/games/blockmates/logo/blockmates-symbol.png", "width": 1024, "height": 1024, "alt": "…" },
+  "hero": { "src": "/games/blockmates/artwork/blockmates-portrait-key-art.webp", "width": 1080, "height": 1920, "alt": "…" },
+  "promo": { "src": "/games/blockmates/artwork/blockmates-featured-game.webp", "width": 1600, "height": 1200, "alt": "…" },
+  "socialImage": { "src": "/games/blockmates/artwork/blockmates-social.png", "width": 1200, "height": 630, "alt": "…" },
   "screenshots": [
-    { "src": "/games/blockmates/screenshots/01.png", "width": 1080, "height": 2340, "alt": "A level with three blocks and their targets", "order": 1 }
+    { "src": "/games/blockmates/screenshots/01-level-17-three-blocks.webp", "width": 1080, "height": 1920, "alt": "Level 17 with red, blue and yellow blocks, three colored targets and two obstacles.", "order": 1 }
   ],
   "placeholderScreenshotCount": 0,
-  "trailer": { "provider": "youtube", "videoId": "XXXXXXXXXXX", "title": "Blockmates trailer" }
+  "trailer": null
 }
 ```
 
-- `width`/`height` must be the real pixel size; `alt` must describe the image.
-- `placeholderScreenshotCount` shows labelled empty frames while no screenshots exist (Blockmates uses 4). Set it to 0 once real screenshots are listed.
-- Trailers: YouTube video id only (no embed code). The trailer is stored but not rendered yet (W06).
+What each field is for (W06):
+
+| Field         | Shown                                                                  | Recommended file                                                         |
+| ------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `icon`        | game hero (beside the status), game cards, support hub                 | square PNG, 512 × 512                                                    |
+| `logo`        | beside the gameplay text (decorative). Never replaces the page heading | transparent PNG symbol or logo mark                                      |
+| `hero`        | game hero, at its own aspect ratio (portrait or landscape)             | portrait 1080 × 1920 or landscape 1920 × 1080                            |
+| `promo`       | homepage spotlight and game cards                                      | 4:3, e.g. 1600 × 1200 — **required for a featured game** (release check) |
+| `socialImage` | link previews of this game page (corporate image elsewhere)            | 1200 × 630                                                               |
+| `screenshots` | gallery, in `order`                                                    | authentic captures, same size (e.g. 1080 × 1920); 2–12                   |
+
+- `width`/`height` must be the real pixel size — **W06: validation reads PNG, WebP and JPEG headers and blocks publication if they differ**, or if a file's content does not match its extension (e.g. a PNG named `.webp`). `alt` must describe what the image actually shows (e.g. the Level 29 result shows **one** earned star).
+- `placeholderScreenshotCount` shows labelled empty frames while no screenshots exist. Set it to 0 once real screenshots are listed (Blockmates: 0 since W06).
+- Trailers: YouTube video id only (no embed code). Stored but not rendered; an empty trailer placeholder is never shown.
+- Screenshots 09–11 and the landscape key art / 512 px symbol from the Blockmates package are **not referenced**: decide whether to keep them in `public/` (they are reported as unreferenced and block release) or remove them (the originals stay in your media package).
 - **Everything in `public/` is downloadable by anyone, even if no page links to it.** See §15.
 
 ## 8. Company content
 
-- `company/home.json` — homepage hero (eyebrow, intro, genres, buttons), featured-games description, about intro and name meaning. The slogan is code-defined.
-- `company/about.md`, `company/support.md` — frontmatter `title`, `status` (`placeholder` | `published`), optional `description`, `plannedMilestone`. Placeholder pages show the body under a "Development placeholder" notice.
-- `company/contact.json` — `intro` plus `addresses` (`purpose`, `label`, `email`, `verified`). **Set `verified: true` only after the mailbox exists and you received a test email.** Unverified addresses are never displayed.
+### Page states (W05)
+
+`about.md`, `support.md` and `contact.json` have a `status`:
+
+| `status`           | Meaning                                                      | What visitors see                | Indexed / sitemap                        | Release check                                      |
+| ------------------ | ------------------------------------------------------------ | -------------------------------- | ---------------------------------------- | -------------------------------------------------- |
+| `placeholder`      | Reserved URL, content not written                            | "Development placeholder" notice | Never                                    | Blocker `placeholder-page`                         |
+| `pending-approval` | Complete proposed content, **not yet approved by the owner** | The full page                    | Never                                    | Blocker `page-pending-approval`                    |
+| `published`        | Owner-approved                                               | The full page                    | Only once site indexing is enabled (W10) | No blocker (Contact also needs a verified address) |
+
+**After you approve the W05 copy and screenshots:** set `status: published` in `about.md` and `support.md` (and in `contact.json` once the mailbox exists), and set `readiness: "ready"` for `/`, `/games` and `/games/upcoming` in `src/lib/config/routes.ts` (a reviewed code change). Implementation complete ≠ approved: nothing changes these values automatically.
+
+### Files
+
+- `company/home.json` — homepage (W05 final: hero → featured game(s) → upcoming games when distinct → About teaser; the genre row, closing links and featured-games intro were removed and are rejected by validation):
+  - `hero`: `eyebrow`, `intro`, `primaryAction`, optional `secondaryAction`. The slogan (the page heading) is code-defined.
+  - `about`: `eyebrow`, `title`, `body` (paragraphs), `nameMeaning` (term + meaning), optional `link`.
+- `company/portfolio.json` (W05) — text of `/games` (`games.eyebrow`, `title`, `intro`, the three collection titles/descriptions `available`, `upcoming`, `catalogue`, and `empty` shown only when no game is listed) and `/games/upcoming` (`upcoming.eyebrow`, `title`, `intro`, `empty`, `emptyLink`). Which games appear where is decided by the publishing rules, never by this file.
+- `company/about.md`, `company/support.md` — frontmatter `title`, `status`, optional `description` (search/social description), `eyebrow` (small label above the title), `lead` (introductory paragraph), `plannedMilestone`. The body is Markdown. Tip: a list whose items start with a bold title and a full stop (`- **Clear mechanics.** Rules that …`) is shown as a grid of small cards.
+- `company/support.md` — the hub's game entries are generated automatically: every non-draft game that has a public support or legal page (including unpublished, archived and discontinued games). Draft games are never named. Placeholder resources are tagged "In preparation".
+- `company/contact.json` — `title`, `status`, optional `eyebrow`, `intro`, optional `supportPrompt` (`title`, `body`, `link` — shown under the email section), and `addresses` (`purpose`: `general` | `support` | `privacy` | `business` | `press`, `label`, `email`, `verified`). **Set `verified: true` only after the mailbox exists and you received a test email.** Unverified addresses are never displayed; with none verified, the page says the business email is being set up and shows no email link. The Support hub shows verified `support` / `general` addresses.
 
 ## 9. Settings
 
-- `settings/site.json` — `company.copyrightHolder`, `company.socialLinks` (official profiles only, `https://`), `company.legalLines` (legal entity details — **only after registration**, planned January 2027), `seo.defaultDescription`, `seo.defaultSocialImage`.
-- `settings/permanent-routes.json` — URLs given to stores or users. Validation fails if one stops working. Add a URL here the moment you paste it into a store listing. Remove one only deliberately (and add a redirect instead where possible).
+- `settings/site.json` — `company.copyrightHolder`, optional `company.description` (one line under the slogan in the footer), `company.socialLinks` (official profiles only, `https://`), `company.legalLines` (legal entity details — **only after registration**, planned January 2027), `seo.defaultDescription`, `seo.defaultSocialImage`.
+- `settings/permanent-routes.json` — URLs given to stores or users. Validation fails if one stops working. Add a URL here the moment you paste it into a store listing. Remove one only deliberately (and add a redirect instead where possible). **W05:** every per-game legal/support URL (`/games/<slug>/privacy|terms|support|delete-account`) must name its game with `"gameId": "<internalId>"`; validation then refuses a redirect to another game's document, a slug that now belongs to a different game, and a redirect to the website-wide policy.
 
 ## 10. Navigation
 
-`settings/navigation.json` has `main` (header; an item with `children` becomes a dropdown) and `footer` (the "Explore" column). Every internal link must point to an existing public page; `#anchors` are allowed on existing pages (e.g. `/games#available`). Support, Privacy Policy and Terms of Use are always in the footer and cannot be removed.
+`settings/navigation.json` has `main` (header; an item with `children` becomes a dropdown) and `footer` (the "Explore" column). Every internal link must point to an existing public page; `#anchors` are allowed on existing pages, but avoid linking to a section that can be hidden when empty (W05 removed "Available Games" → `/games#available` for that reason). The footer "Support" (Player Support, Contact) and "Legal" (Privacy Policy, Terms of Use) columns are code-defined and cannot be removed.
 
 ## 11. Feature flags
 
@@ -182,7 +213,7 @@ There is deliberately no flag for legal, support or account-deletion resources.
 
 Internal paths only. Validation rejects loops, duplicates, redirects that would hide an existing page and destinations that do not exist.
 
-**Renaming a published game's slug** (avoid if possible — the URL is permanent): follow [game-publishing.md §8](game-publishing.md#8-changing-a-slug). Old legal and support URLs must redirect to the **same kind** of document at the new location; validation rejects a redirect to an unrelated page.
+**Renaming a published game's slug** (avoid if possible — the URL is permanent): follow [game-publishing.md §8](game-publishing.md#8-changing-a-slug). Old legal and support URLs must redirect to the **same kind** of document **of the same game** (same `internalId`) at the new location; validation rejects a redirect to an unrelated page, to another game's document, or to the website-wide policy.
 
 ## 13. Validate, preview and publish
 

@@ -3,8 +3,10 @@
  *
  * Readiness decides whether a route may be indexed and listed in the sitemap
  * (and only while indexing is enabled by environment):
- *  - "ready":       approved page template
- *  - "prototype":   visual prototype awaiting approval — never indexed
+ *  - "ready":            owner-approved page (design and copy)
+ *  - "pending-approval": implementation complete, awaiting owner visual and copy
+ *                        approval — never indexed, blocks release
+ *  - "prototype":        visual prototype — never indexed, blocks release
  *  - "content":     readiness comes from content status (a company page is
  *                   "published", a legal document is "approved")
  *
@@ -12,7 +14,7 @@
  */
 import type { ResourceDocumentType } from "@/types/content";
 
-export type RouteReadiness = "ready" | "prototype" | "content";
+export type RouteReadiness = "ready" | "pending-approval" | "prototype" | "content";
 
 export interface StaticRoute {
   path: string;
@@ -20,18 +22,22 @@ export interface StaticRoute {
 }
 
 export const staticRoutes: readonly StaticRoute[] = [
-  { path: "/", readiness: "prototype" },
+  // W05: implemented; set to "ready" only after the owner approves the screenshots and copy.
+  { path: "/", readiness: "pending-approval" },
   { path: "/about", readiness: "content" },
-  { path: "/games", readiness: "prototype" },
-  { path: "/games/upcoming", readiness: "prototype" },
+  { path: "/games", readiness: "pending-approval" },
+  { path: "/games/upcoming", readiness: "pending-approval" },
   { path: "/support", readiness: "content" },
   { path: "/contact", readiness: "content" },
   { path: "/privacy", readiness: "content" },
   { path: "/terms", readiness: "content" },
 ];
 
-/** Game landing-page template readiness (approved in W06). */
-export const gamePageReadiness: RouteReadiness = "prototype";
+/**
+ * Game landing-page template readiness. W06: implemented with real Blockmates media;
+ * set to "ready" only after the owner approves the W06 visual review and copy.
+ */
+export const gamePageReadiness: RouteReadiness = "pending-approval";
 
 /** Permanent per-game resources (independent of promotional publication). */
 export const gameSubRoutes = ["privacy", "terms", "support", "delete-account"] as const;

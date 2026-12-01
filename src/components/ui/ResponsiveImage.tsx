@@ -47,7 +47,9 @@ export function ResponsiveImage({
         alt={asset.alt}
         fill
         sizes={sizes}
-        priority={priority}
+        // `priority` = load eagerly, without a <link rel=preload> or high fetch priority (W06:
+        // preloading below-the-text key art competed with the fonts on phones; see GameHero).
+        loading={priority ? "eager" : undefined}
         className={fit === "cover" ? "object-cover" : "object-contain"}
       />
     </div>

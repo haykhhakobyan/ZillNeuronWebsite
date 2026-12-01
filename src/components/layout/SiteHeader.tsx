@@ -13,19 +13,25 @@ function HomeLogoLink() {
     <Link
       href="/"
       aria-label={`${siteConfig.name} home`}
-      className="inline-flex min-h-11 items-center rounded-sm"
+      className="inline-flex min-h-11 shrink-0 items-center rounded-sm"
     >
       <BrandLogo variant="compactHorizontal" size="header" priority />
     </Link>
   );
 }
 
-/** Shared ZillNeuron header. Always uses the corporate theme. */
+/**
+ * Shared ZillNeuron header. Always uses the corporate theme.
+ * W05: aligned to the 1200px content container so the logo lines up with page
+ * content. Logo: the approved compact horizontal export (zillneuron-compact-dark.svg),
+ * 26/32/36px tall by viewport (see BrandLogo), never shrunk or stretched, with the
+ * full 44px-tall area as the home link.
+ */
 export function SiteHeader() {
   const mainNavigation = getNavigation().main;
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg">
-      <Container size="wide" className="flex h-[var(--zn-header-height)] items-center justify-between gap-6">
+      <Container className="flex h-[var(--zn-header-height)] items-center justify-between gap-4 sm:gap-6">
         <HomeLogoLink />
 
         <nav aria-label="Main" className="hidden lg:block">

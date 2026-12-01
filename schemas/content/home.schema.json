@@ -22,15 +22,6 @@
           "minLength": 1,
           "maxLength": 400
         },
-        "genres": {
-          "maxItems": 8,
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 40
-          }
-        },
         "primaryAction": {
           "type": "object",
           "properties": {
@@ -71,19 +62,8 @@
       "required": [
         "eyebrow",
         "intro",
-        "genres",
         "primaryAction"
       ],
-      "additionalProperties": false
-    },
-    "featuredGames": {
-      "type": "object",
-      "properties": {
-        "description": {
-          "type": "string",
-          "maxLength": 300
-        }
-      },
       "additionalProperties": false
     },
     "about": {
@@ -163,7 +143,6 @@
   },
   "required": [
     "hero",
-    "featuredGames",
     "about"
   ],
   "additionalProperties": false

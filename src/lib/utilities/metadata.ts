@@ -46,6 +46,8 @@ export function buildPageMetadata({
     description: description ?? seo.defaultDescription,
     alternates: { canonical },
     robots: { index, follow: index },
+    // Large preview card wherever the default or page social image is used.
+    ...(socialImage ? { twitter: { card: "summary_large_image" as const } } : {}),
     openGraph: {
       type: "website",
       siteName: siteConfig.name,

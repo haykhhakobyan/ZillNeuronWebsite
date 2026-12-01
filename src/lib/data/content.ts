@@ -20,8 +20,13 @@ let cached: ContentRepository | null = null;
 
 function loadRepository(): ContentRepository {
   const root = process.cwd();
-  const { contentDir, publicDir } = resolveContentRoots(root);
-  const result = loadContent({ contentDir, publicDir, projectRoot: root });
+  const { contentDir, publicDir, realSitePublicGames } = resolveContentRoots(root);
+  const result = loadContent({
+    contentDir,
+    publicDir,
+    projectRoot: root,
+    ignorePublicGameFolders: realSitePublicGames,
+  });
   if (!result.repository || result.issues.some(isFailing)) {
     throw new ContentValidationError(result.issues);
   }

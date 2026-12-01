@@ -29,7 +29,7 @@ test.describe("desktop navigation", () => {
     await games.click();
     await nav.getByRole("link", { name: "Upcoming Games" }).click();
     await expect(page).toHaveURL(/\/games\/upcoming$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Upcoming games");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Upcoming Games");
   });
 
   test("main links navigate and mark the current page", async ({ page }) => {

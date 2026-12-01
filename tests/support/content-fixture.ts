@@ -105,17 +105,31 @@ export function createFixture(): Fixture {
   write("content/settings/permanent-routes.json", {
     routes: [
       { path: "/privacy", reason: "test" },
-      { path: "/games/test-published/privacy", reason: "store listing" },
+      { path: "/games/test-published/privacy", reason: "store listing", gameId: "test-published" },
     ],
+  });
+  write("content/company/portfolio.json", {
+    games: {
+      title: "Games",
+      intro: "Fixture portfolio intro.",
+      available: { title: "Available now" },
+      upcoming: { title: "Upcoming" },
+      catalogue: { title: "Other released games" },
+      empty: "No games yet.",
+    },
+    upcoming: {
+      title: "Upcoming Games",
+      intro: "Fixture upcoming intro.",
+      empty: "None.",
+      emptyLink: { label: "All games", href: "/games" },
+    },
   });
   write("content/company/home.json", {
     hero: {
       eyebrow: "Eyebrow",
       intro: "Intro",
-      genres: ["Puzzle"],
       primaryAction: { label: "Games", href: "/games" },
     },
-    featuredGames: {},
     about: {
       eyebrow: "About",
       title: "Title",

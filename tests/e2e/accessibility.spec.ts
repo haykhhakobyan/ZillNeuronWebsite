@@ -7,6 +7,10 @@ import { expect, test } from "@playwright/test";
  */
 const paths = [
   "/",
+  "/about",
+  "/support",
+  "/contact",
+  "/privacy",
   "/games",
   "/games/blockmates",
   "/games/blockmates/privacy",

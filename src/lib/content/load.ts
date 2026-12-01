@@ -13,6 +13,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { readImageSize } from "@/lib/content/image-size";
 import type { z } from "zod";
 import {
   gamePath,
@@ -35,6 +36,7 @@ import {
   homeFile,
   navigationFile,
   permanentRoutesFile,
+  portfolioFile,
   SLUG_PATTERN,
   siteSettingsFile,
   type GameFile,
@@ -52,6 +54,7 @@ import type {
   LegalDocument,
   MediaAsset,
   NavigationSettings,
+  PortfolioContent,
   RedirectDefinition,
   ResourceDocument,
   ResourceDocumentType,
@@ -70,6 +73,8 @@ export interface GameEntry {
 export interface PermanentRoute {
   path: string;
   reason: string;
+  /** internalId of the game a per-game legal/support URL belongs to (W04-R01). */
+  gameId?: string;
 }
 
 /**
@@ -84,6 +89,7 @@ export interface ContentRepository {
   redirects: RedirectDefinition[];
   permanentRoutes: PermanentRoute[];
   home: HomepageContent;
+  portfolio: PortfolioContent;
   pages: Record<CompanyPageId, CompanyPage>;
   contact: ContactInformation;
   siteDocuments: { "privacy-policy": LegalDocument; "terms-of-use": LegalDocument };
@@ -97,6 +103,8 @@ export interface LoadOptions {
   publicDir: string;
   /** Used to print project-relative file names. Defaults to the parent of contentDir. */
   projectRoot?: string;
+  /** Fixture builds only: real-site game folders in the shared public/ to skip (see roots.ts). */
+  ignorePublicGameFolders?: readonly string[];
 }
 
 export interface LoadResult {
@@ -132,11 +140,13 @@ class Loader {
   private readonly contentDir: string;
   private readonly publicDir: string;
   private readonly root: string;
+  private readonly ignoredPublicGames: ReadonlySet<string>;
 
   constructor(options: LoadOptions) {
     this.contentDir = path.resolve(options.contentDir);
     this.publicDir = path.resolve(options.publicDir);
     this.root = path.resolve(options.projectRoot ?? path.dirname(this.contentDir));
+    this.ignoredPublicGames = new Set(options.ignorePublicGameFolders ?? []);
   }
 
   run(): LoadResult {
@@ -161,6 +171,7 @@ class Loader {
       permanentRoutesFile,
     );
     const home = this.readJson("company/home.json", "page:home", homeFile);
+    const portfolio = this.readJson("company/portfolio.json", "page:portfolio", portfolioFile);
     const contact = this.readContact();
     const about = this.readCompanyPage("about");
     const support = this.readCompanyPage("support");
@@ -178,6 +189,7 @@ class Loader {
       !redirectsRaw ||
       !permanentRaw ||
       !home ||
+      !portfolio ||
       !contact ||
       !about ||
       !support ||
@@ -194,6 +206,7 @@ class Loader {
       redirects: redirectsRaw.redirects,
       permanentRoutes: permanentRaw.routes,
       home,
+      portfolio,
       pages: { about: about.page, support: support.page },
       contact,
       siteDocuments: {
@@ -213,7 +226,7 @@ class Loader {
       ...games.flatMap((g) => g.renderedLinks),
     ]);
     this.checkRedirects(repository.redirects, routes);
-    this.checkPermanentRoutes(repository.permanentRoutes, repository.redirects, routes);
+    this.checkPermanentRoutes(repository.permanentRoutes, repository.redirects, routes, repository.games);
     this.checkSiteDocumentsApproval([sitePrivacy.document, siteTerms.document]);
 
     return this.result(repository);
@@ -340,6 +353,7 @@ class Loader {
         copyrightHolder: raw.company.copyrightHolder,
         socialLinks: raw.company.socialLinks,
         legalLines: raw.company.legalLines,
+        description: raw.company.description,
       },
       seo: raw.seo,
     };
@@ -373,6 +387,8 @@ class Loader {
       status: raw.status,
       plannedMilestone: raw.plannedMilestone,
       intro: raw.intro,
+      eyebrow: raw.eyebrow,
+      supportPrompt: raw.supportPrompt,
       addresses: raw.addresses
         .filter((a) => a.verified)
         .map(({ purpose, label, email }) => ({ purpose, label, email })),
@@ -402,13 +418,13 @@ class Loader {
       );
     }
     if (!meta || problems.length > 0) return null;
-    if (meta.status === "published" && body.length === 0) {
+    if (meta.status !== "placeholder" && body.length === 0) {
       this.c.add({
         severity: "publication-error",
         file: this.file(relative),
         entity,
         field: "body",
-        message: "A published page needs content.",
+        message: `A ${meta.status} page needs content.`,
         fix: 'Write the page body, or set status: "placeholder".',
       });
     }
@@ -419,6 +435,8 @@ class Loader {
         description: meta.description,
         status: meta.status,
         plannedMilestone: meta.plannedMilestone,
+        eyebrow: meta.eyebrow,
+        lead: meta.lead,
         body: body ? { source: body } : null,
       },
       links,
@@ -820,12 +838,16 @@ class Loader {
         );
       }
       if (platform.status === "live" && prerelease) {
-        this.c.warn(
+        // W04-R02: a pre-release game with a public store listing would be shown as both
+        // "upcoming" and downloadable. Staged releases are modelled as lifecycle "released"
+        // with the remaining platforms "coming-soon".
+        this.c.publication(
+          isPublicSurface,
           file,
           entity,
           `platforms[${index}].status`,
-          `${platform.platform} is live while the lifecycle is "${raw.lifecycle}"; the game stays under Upcoming and is not listed as available until its lifecycle is "released".`,
-          'Set lifecycle to "released" when the game has launched, or keep the platform status at "testing" / "coming-soon".',
+          `${platform.platform} is live while the lifecycle is "${raw.lifecycle}". A pre-release game cannot be offered in a store: it would appear both as upcoming and as downloadable.`,
+          'If the game has launched on this platform, set lifecycle to "released" (other platforms can stay "coming-soon"). Otherwise set the platform status to "testing" or "coming-soon".',
         );
       }
     });
@@ -997,6 +1019,30 @@ class Loader {
         `Media file not found: public${asset.src}`,
         "Add the approved file at that path, or correct the path (paths are case-sensitive on the server).",
       );
+      return;
+    }
+    // W06: declared size must match the file, or frames would distort or crop it.
+    const actual = readImageSize(absolute);
+    if (actual && (actual.width !== asset.width || actual.height !== asset.height)) {
+      this.c.publication(
+        isPublic,
+        file,
+        entity,
+        `${field}.width`,
+        `Declared size ${asset.width} × ${asset.height} does not match the file (${actual.width} × ${actual.height}).`,
+        `Set "width": ${actual.width} and "height": ${actual.height}.`,
+      );
+    }
+    const extension = path.extname(absolute).slice(1).toLowerCase().replace("jpg", "jpeg");
+    if (actual && actual.format !== extension) {
+      this.c.publication(
+        isPublic,
+        file,
+        entity,
+        `${field}.src`,
+        `The file is a ${actual.format.toUpperCase()} image but its name ends in .${path.extname(absolute).slice(1)}.`,
+        "Rename the file to match its format (or re-export it), then update the path.",
+      );
     }
   }
 
@@ -1009,7 +1055,7 @@ class Loader {
     if (!isDirectory(publicGames)) return;
     const bySlug = new Map(games.map((g) => [g.entry.game.slug, g.entry.game]));
     for (const dirent of fs.readdirSync(publicGames, { withFileTypes: true })) {
-      if (IGNORED_NAMES.has(dirent.name)) continue;
+      if (IGNORED_NAMES.has(dirent.name) || this.ignoredPublicGames.has(dirent.name)) continue;
       const shown = this.rel(path.join(publicGames, dirent.name));
       const game = bySlug.get(dirent.name);
       if (!dirent.isDirectory() || !game || game.publication === "draft") {
@@ -1102,6 +1148,19 @@ class Loader {
       check(repository.home.hero.secondaryAction.href, home, "page:home", "hero.secondaryAction.href");
     if (repository.home.about.link)
       check(repository.home.about.link.href, home, "page:home", "about.link.href");
+    check(
+      repository.portfolio.upcoming.emptyLink.href,
+      this.file("company/portfolio.json"),
+      "page:portfolio",
+      "upcoming.emptyLink.href",
+    );
+    if (repository.contact.supportPrompt)
+      check(
+        repository.contact.supportPrompt.link.href,
+        this.file("company/contact.json"),
+        "page:contact",
+        "supportPrompt.link.href",
+      );
     for (const link of markdownLinks) {
       check(link.href, this.file(link.file), "markdown", link.line ? `body (line ${link.line})` : "body");
     }
@@ -1186,48 +1245,88 @@ class Loader {
     permanent: PermanentRoute[],
     redirects: RedirectDefinition[],
     routes: Set<string>,
+    games: GameEntry[],
   ): void {
     const file = this.file("settings/permanent-routes.json");
     const redirected = new Set(redirects.map((r) => r.source));
     const seen = new Set<string>();
+    const idBySlug = new Map(games.map((e) => [e.game.slug, e.game.internalId]));
+    const knownIds = new Set(games.map((e) => e.game.internalId));
     const inFailedGame = (p: string) =>
       [...this.failedGameSlugs].some((slug) => p === `/games/${slug}` || p.startsWith(`/games/${slug}/`));
+    const error = (index: number, message: string, fix: string) =>
+      this.c.error(file, "settings:permanent-routes", `routes[${index}]`, message, fix);
+
     permanent.forEach((route, index) => {
       if (inFailedGame(route.path)) return; // root cause already reported for that game
       if (seen.has(route.path)) {
-        this.c.error(
-          file,
-          "settings:permanent-routes",
-          `routes[${index}].path`,
-          `"${route.path}" is listed twice.`,
-          "Remove the duplicate.",
-        );
+        error(index, `"${route.path}" is listed twice.`, "Remove the duplicate.");
       }
       seen.add(route.path);
       const kind = resourceKind(route.path);
+      const slug = gameSlugOf(route.path);
+
+      // W04-R01: a per-game legal/support URL belongs to ONE game, identified by its stable
+      // internalId (not its slug, which can be renamed).
+      if (kind?.scope === "game" && !route.gameId) {
+        error(
+          index,
+          `Permanent ${kind.type} URL "${route.path}" does not say which game it belongs to.`,
+          `Add "gameId": "<the game's internalId>" to this entry.`,
+        );
+      }
+      if (route.gameId) {
+        if (!slug) {
+          error(index, `"${route.path}" is not a game URL, so gameId does not apply.`, "Remove gameId.");
+        } else if (!knownIds.has(route.gameId)) {
+          error(
+            index,
+            `gameId "${route.gameId}" is not the internalId of any game in content/games/.`,
+            "Use the internalId from the game's game.json (it never changes when the slug is renamed).",
+          );
+        } else if (idBySlug.has(slug) && idBySlug.get(slug) !== route.gameId) {
+          error(
+            index,
+            `"${route.path}" now belongs to the game "${idBySlug.get(slug)}", not to "${route.gameId}". A legal URL published for one game must never show another game's document.`,
+            "Keep the original game at this slug, or (if the game was renamed) redirect this URL to the same game's new URL and give the slug to the other game only after owner review.",
+          );
+        }
+      }
+
       if (kind && redirected.has(route.path)) {
         const destination = followRedirects(route.path, redirects);
         const destinationKind = destination ? resourceKind(destination) : null;
         const sameKind =
           destinationKind !== null &&
           destinationKind.type === kind.type &&
-          (destinationKind.scope === "game" || kind.type !== "delete-account");
+          destinationKind.scope === kind.scope;
         if (!destination || !routes.has(destination) || !sameKind) {
-          this.c.error(
-            file,
-            "settings:permanent-routes",
-            `routes[${index}].path`,
-            `Permanent ${kind.type} URL "${route.path}" is redirected to "${destination ?? "?"}", which is not an equivalent ${kind.type} resource.`,
-            `Redirect it to the same resource at the new location (e.g. /games/<new-slug>/${kind.type}${kind.type === "delete-account" ? "" : ` or /${kind.type}`}).`,
+          const sharedPolicy = destinationKind?.scope === "site" && kind.scope === "game";
+          error(
+            index,
+            sharedPolicy
+              ? `Permanent ${kind.type} URL "${route.path}" is redirected to the website-wide "${destination}". A shared company document may cover a game only when that is explicitly established and approved; this is not supported yet (W07).`
+              : `Permanent ${kind.type} URL "${route.path}" is redirected to "${destination ?? "?"}", which is not an equivalent ${kind.type} resource.`,
+            `Redirect it to the same game's ${kind.type} page at its new location (/games/<new-slug>/${kind.type}).`,
           );
+          return;
+        }
+        const destinationSlug = destination ? gameSlugOf(destination) : null;
+        if (kind.scope === "game" && route.gameId && destinationSlug) {
+          const destinationId = idBySlug.get(destinationSlug);
+          if (destinationId !== route.gameId) {
+            error(
+              index,
+              `Permanent ${kind.type} URL "${route.path}" belongs to "${route.gameId}" but is redirected to "${destination}", which is the ${kind.type} page of "${destinationId ?? "?"}". Another game's document cannot satisfy this game's obligation.`,
+              `Redirect it to the ${kind.type} page of the game whose internalId is "${route.gameId}".`,
+            );
+          }
         }
         return;
       }
       if (!routes.has(route.path) && !redirected.has(route.path)) {
-        this.c.error(
-          file,
-          "settings:permanent-routes",
-          `routes[${index}].path`,
+        error(
+          index,
           `Permanent URL "${route.path}" would stop working (${route.reason}).`,
           "Restore the page (e.g. keep the game non-draft and the document file present), or add a redirect in settings/redirects.json. Remove the entry only with owner approval.",
         );
@@ -1276,6 +1375,7 @@ function toGame(raw: GameFile, fullDescription: Game["fullDescription"]): Game {
     displayOrder: raw.displayOrder,
     releaseDate: raw.releaseDate,
     gameplay: raw.gameplay,
+    ...(raw.gameplayTitle ? { gameplayTitle: raw.gameplayTitle } : {}),
     features: raw.features,
     faq: raw.faq,
     media: {
@@ -1398,6 +1498,12 @@ function listEntries(directory: string): { absolute: string; symlink: boolean }[
 
 function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
+}
+
+/** Slug of a /games/<slug>[/…] URL, or null. */
+export function gameSlugOf(urlPath: string): string | null {
+  const match = /^\/games\/([a-z0-9-]+)(?:\/|$)/.exec(urlPath);
+  return match && match[1] !== "upcoming" ? (match[1] ?? null) : null;
 }
 
 /** Resource type of a permanent legal/support URL, or null for other pages. */

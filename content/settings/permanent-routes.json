@@ -15,19 +15,23 @@
     },
     {
       "path": "/games/blockmates/privacy",
-      "reason": "Blockmates privacy policy URL for store listings"
+      "reason": "Blockmates privacy policy URL for store listings",
+      "gameId": "blockmates"
     },
     {
       "path": "/games/blockmates/terms",
-      "reason": "Blockmates terms of use URL"
+      "reason": "Blockmates terms of use URL",
+      "gameId": "blockmates"
     },
     {
       "path": "/games/blockmates/support",
-      "reason": "Blockmates player support URL for store listings"
+      "reason": "Blockmates player support URL for store listings",
+      "gameId": "blockmates"
     },
     {
       "path": "/games/blockmates/delete-account",
-      "reason": "Blockmates account deletion URL for Google Play"
+      "reason": "Blockmates account deletion URL for Google Play",
+      "gameId": "blockmates"
     }
   ]
 }

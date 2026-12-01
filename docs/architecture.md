@@ -68,13 +68,13 @@ content/*.json, *.md ──► src/lib/content/load.ts ──► ContentReposito
 
 ## 4. Public routes
 
-| Route                                                            | Source                                                         | W03 state                                |
+| Route                                                            | Source                                                         | State (W05)                              |
 | ---------------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------- |
-| `/`                                                              | `content/company/home.json` + games                            | Visual prototype (W02 design)            |
-| `/games`, `/games/upcoming`                                      | Discovered games                                               | Prototype                                |
+| `/`                                                              | `content/company/home.json` + games                            | W05 implemented; awaiting approval       |
+| `/games`, `/games/upcoming`                                      | `content/company/portfolio.json` + discovered games            | W05 implemented; awaiting approval       |
 | `/games/[slug]`                                                  | `content/games/<slug>/game.json` (+ optional `description.md`) | Pre-rendered for published games only    |
 | `/games/[slug]/privacy`, `/terms`, `/support`, `/delete-account` | `content/games/<slug>/*.md`                                    | Placeholders (status `placeholder`); W07 |
-| `/about`, `/support`, `/contact`                                 | `content/company/about.md`, `support.md`, `contact.json`       | Placeholders; W05                        |
+| `/about`, `/support`, `/contact`                                 | `content/company/about.md`, `support.md`, `contact.json`       | W05 `pending-approval`; mailbox W09      |
 | `/privacy`, `/terms`                                             | `content/company/privacy.md`, `terms.md`                       | Placeholders; W07                        |
 | `/dev/design-system`                                             | —                                                              | Development only (404 in production)     |
 
@@ -91,10 +91,10 @@ Lifecycle (`in-development`, `coming-soon`, `alpha`, `beta`, `released`, `discon
 | Public page              | `publication = published` (lifecycle never publishes)                                                                        |
 | Listed                   | public and not archived                                                                                                      |
 | Upcoming                 | listed and lifecycle in development / coming soon / alpha / beta                                                             |
-| Store action             | platform `live` + store URL + `storeUrlConfirmed`, game not discontinued                                                     |
+| Store action             | platform `live` + store URL + `storeUrlConfirmed`, game `released` (W05: never pre-release or discontinued)                  |
 | Available                | listed, `released`, and at least one store action                                                                            |
 | Featured                 | listed, `featured`, not discontinued                                                                                         |
-| Catalogue ("More games") | listed but neither upcoming nor available (released without store action, discontinued)                                      |
+| Catalogue ("More Games") | listed but neither upcoming nor available (released without store action, discontinued)                                      |
 | Public status label      | "Available now" only with a store action; otherwise "Released" for released games                                            |
 | Permanent resource       | document `approved` → always available; otherwise available for any non-draft game (placeholder); draft games expose nothing |
 | Ordering                 | `displayOrder`, then title (code-point order), then `internalId` — locale-independent                                        |
@@ -127,3 +127,20 @@ Full requirements: [docs/security.md](security.md).
 ## 8. Future CMS
 
 Not planned. If the owner ever approves one, see [docs/future-cms-migration.md](future-cms-migration.md).
+
+## W05 additions
+
+- **Company page text** is content: `home.json` (hero and About teaser), `portfolio.json` (Games and Upcoming page text), `about.md` / `support.md` (frontmatter `eyebrow`, `lead`; Markdown body), `contact.json` (`eyebrow`, `supportPrompt`, verified addresses). `PortfolioContent` and the new fields are part of the storage-independent model in `src/types/content.ts`.
+- **Page approval states**: company pages `placeholder` → `pending-approval` → `published`; static routes `prototype` → `pending-approval` → `ready`. Only `published`/`ready` are indexable (and only once indexing is enabled); both other states are release blockers (`placeholder-page`, `page-pending-approval`, `contact-not-operational`).
+- **Support directory**: `PublicContentAccess.supportDirectory()` — non-draft games with at least one available permanent resource, with per-resource approval state. Drafts are excluded even when one of their documents is approved (direct URL only).
+- **Platform presentation**: `presentedPlatformStatus()` in `visibility.ts` — the platform chip never reads "Available" without an active store action (W04-R02).
+- **Permanent route identity**: `permanent-routes.json` entries for per-game legal/support URLs carry `gameId` (the game's `internalId`); `checkPermanentRoutes` verifies the identity at the URL and at the end of any redirect chain, and rejects game → website-wide redirects (W04-R01).
+- Header and footer use the 1200 px content container; the footer's Support and Legal columns are code-defined (`footerSupportLinks`, `footerLegalLinks`).
+
+## W06 additions
+
+- **One game landing-page template**: `src/app/(site)/games/[slug]/page.tsx` renders `GameHero`, then the content-ordered `appearance.sections` (`GameDescriptionSection`, `GameplaySection`, `GameFeatureSection`, `ScreenshotGallery`, `GameFaqSection`), then `GameResourceLinks`. No per-game page or slug branch; a unit test scans `src/components` and the game routes for one. The theme comes from the preset registry; media and copy from `game.json`.
+- **Content model**: optional `gameplayTitle` (Zod → `Game.gameplayTitle` → JSON Schema regenerated). Media roles are documented on the schema (`icon`, `logo`, `hero`, `promo`, `socialImage`, `screenshots`). `GameResourceLink.approved` and `SupportDirectoryEntry.icon` added to the public-access projection.
+- **Media validation**: `src/lib/content/image-size.ts` reads PNG/WebP/JPEG headers (no dependency); declared size or extension mismatches are publication errors. Release check: a featured game without `media.promo` is a `missing-game-media` blocker; the game template's readiness is `pending-approval` (owner approval pending) instead of `prototype`.
+- **Fixture sites and `public/`**: a fixture site is built from the same `public/` folder, so in fixture mode only, validation skips the real site's `public/games/<slug>/` folders (`ContentRoots.realSitePublicGames`). The real site never skips anything.
+- **Client JavaScript**: `ScreenshotGallery` is the only new client component (strip controls and a native `<dialog>` viewer); no gallery library.

@@ -6,10 +6,15 @@ import type { ReactNode } from "react";
 import { GameCard } from "@/components/game/GameCard";
 import { GameStatus, statusLabels } from "@/components/game/GameStatus";
 import { PlatformBadges } from "@/components/game/PlatformBadges";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { Container } from "@/components/layout/Container";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { AssetPlaceholder } from "@/components/ui/AssetPlaceholder";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { LinkCard } from "@/components/ui/LinkCard";
+import { Notice } from "@/components/ui/Notice";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { TextLink } from "@/components/ui/TextLink";
 import { areDevRoutesEnabled } from "@/lib/config/env";
@@ -22,6 +27,7 @@ import { parseCustomProperties, resolveToken } from "@/lib/utilities/css-tokens"
 import { cx } from "@/lib/utilities/cx";
 import { themePresets } from "@/themes/presets";
 import type { PublicGameStatus } from "@/lib/data/visibility";
+import type { Game } from "@/types/content";
 
 /*
  * DEVELOPMENT-ONLY design system review page (/dev/design-system).
@@ -33,6 +39,53 @@ export const metadata: Metadata = {
   title: "Design system review (development)",
   robots: { index: false, follow: false },
 };
+
+const samplePlay = "https://play.google.com/store/apps/details?id=com.example.sample";
+
+/** Fictional examples of how status and platforms read together (W04-R02 consistency). */
+const platformExamples: { label: string; game: Pick<Game, "lifecycle" | "platforms"> }[] = [
+  {
+    label: "In development",
+    game: {
+      lifecycle: "in-development",
+      platforms: [
+        { platform: "android", status: "coming-soon", showBadge: false, storeUrlConfirmed: false },
+        { platform: "ios", status: "testing", showBadge: false, storeUrlConfirmed: false },
+      ],
+    },
+  },
+  {
+    label: "Staged release (Android live, iOS later)",
+    game: {
+      lifecycle: "released",
+      platforms: [
+        {
+          platform: "android",
+          status: "live",
+          storeUrl: samplePlay,
+          storeUrlConfirmed: true,
+          showBadge: false,
+        },
+        { platform: "ios", status: "coming-soon", showBadge: false, storeUrlConfirmed: false },
+      ],
+    },
+  },
+  {
+    label: "Discontinued (platform still marked live)",
+    game: {
+      lifecycle: "discontinued",
+      platforms: [
+        {
+          platform: "android",
+          status: "live",
+          storeUrl: samplePlay,
+          storeUrlConfirmed: true,
+          showBadge: false,
+        },
+      ],
+    },
+  },
+];
 
 async function loadTheme(file: string, selector: string, base?: Record<string, string>) {
   const css = await readFile(path.join(process.cwd(), "src", "styles", file), "utf8");
@@ -258,7 +311,7 @@ export default async function DesignSystemPage() {
         <Block
           id="ds-type"
           title="Typography"
-          note="Provisional pairing: Sora (headings) + Inter (body). All candidates are SIL Open Font License 1.1, self-hosted. The logo wordmark is an image and is unaffected."
+          note="W05 recommendation: keep Sora (headings) + Inter (body) — Sora gives the studio a confident geometric voice, Inter keeps long text comfortable. Space Grotesk and Manrope remain loaded on this page only, for comparison. All are SIL Open Font License 1.1, self-hosted. The logo wordmark is an image and is unaffected."
         >
           <div className="space-y-5">
             {typeScale.map(([cls, label]) => (
@@ -329,13 +382,67 @@ export default async function DesignSystemPage() {
               <GameStatus key={status} status={status} />
             ))}
           </div>
-          <PlatformBadges
-            className="mt-6"
-            platforms={[
-              { platform: "android", status: "coming-soon", showBadge: false, storeUrlConfirmed: false },
-              { platform: "ios", status: "testing", showBadge: false, storeUrlConfirmed: false },
-            ]}
-          />
+          <dl className="mt-8 space-y-5">
+            {platformExamples.map((example) => (
+              <div key={example.label} className="grid items-center gap-2 md:grid-cols-[18rem_1fr]">
+                <dt className="text-body-sm text-text-muted">{example.label}</dt>
+                <dd className="flex flex-wrap items-center gap-3">
+                  <GameStatus game={example.game} />
+                  <PlatformBadges game={example.game} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Block>
+
+        <Block
+          id="ds-w05"
+          title="Page building blocks (W05)"
+          note="PageHeader opens every company page (one accent eyebrow, h1, lead). Section headings use h2 size on marketing pages and the compact h3 size on reading pages. LinkCard has one stretched link; Notice states unfinished or not-yet-operational items in words."
+        >
+          <div className="overflow-hidden rounded-lg border border-border">
+            <PageHeader
+              headingLevel={2}
+              eyebrow="Eyebrow"
+              title="Page title"
+              lead={<p>Lead paragraph: one or two sentences introducing the page.</p>}
+              className="border-b-0"
+            />
+          </div>
+          <div className="mt-10 grid gap-10 lg:grid-cols-2">
+            <SectionHeading title="Section heading (default)" description="Marketing sections." />
+            <SectionHeading size="compact" title="Section heading (compact)" description="Reading pages." />
+          </div>
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            <LinkCard
+              href="/games"
+              title="Link card"
+              description="One destination; the whole card is clickable."
+            />
+            <Notice title="Notice — pending">
+              <p>Something that is not available yet, said plainly.</p>
+            </Notice>
+            <Notice title="Notice — info" tone="info">
+              <p>Neutral supporting information.</p>
+            </Notice>
+          </div>
+        </Block>
+
+        <Block
+          id="ds-logo-slots"
+          title="Logo (approved exports)"
+          note="Owner-supplied exports from public/brand (docs/asset-inventory.md), rendered at a fixed height with their own aspect ratio. Header and mobile menu: zillneuron-compact-dark.svg, 26 / 32 / 36 px tall (below 380 px / from 380 px / from 640 px). Footer: zillneuron-horizontal-dark.svg, 40 px tall. Never stretched, recoloured, rotated or redrawn."
+        >
+          <div className="flex flex-wrap items-center gap-10">
+            <div>
+              <p className="mb-2 text-caption text-text-muted">Header</p>
+              <BrandLogo variant="compactHorizontal" size="header" />
+            </div>
+            <div>
+              <p className="mb-2 text-caption text-text-muted">Footer</p>
+              <BrandLogo variant="horizontal" size="footer" />
+            </div>
+          </div>
         </Block>
 
         <Block id="ds-cards" title="Cards & placeholders">
@@ -367,7 +474,7 @@ export default async function DesignSystemPage() {
         <Block
           id="ds-layout"
           title="Containers & breakpoints"
-          note="Containers: content 1200px · wide 1440px · reading 720px, with fluid 16–32px gutters. Breakpoints (mobile-first): sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536."
+          note="Containers: content 1200px (page content, header and footer since W05) · wide 1440px · reading 720px (legal documents), with fluid 16–32px gutters. Breakpoints (mobile-first): sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536."
         >
           <div className="space-y-3">
             {[

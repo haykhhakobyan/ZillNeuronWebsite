@@ -5,6 +5,7 @@ import { PrototypeNotice } from "@/components/layout/PrototypeNotice";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { brandIcons } from "@/lib/config/brand-assets";
 import { isIndexingEnabled } from "@/lib/config/env";
 import { siteConfig } from "@/lib/config/site";
 import { getSiteSettings } from "@/lib/data/site";
@@ -25,7 +26,24 @@ export const metadata: Metadata = {
   description: getSiteSettings().seo.defaultDescription,
   applicationName: siteConfig.name,
   robots: { index: isIndexingEnabled(), follow: isIndexingEnabled() },
-  // Favicon/app icons: added when the approved symbol export is supplied (see docs/asset-inventory.md).
+  // Owner-supplied icon exports (docs/asset-inventory.md). One copy each, in public/brand/.
+  icons: {
+    icon: [
+      { url: brandIcons.favicon.src, sizes: "any" },
+      {
+        url: brandIcons.icon.src,
+        type: brandIcons.icon.type,
+        sizes: `${brandIcons.icon.width}x${brandIcons.icon.height}`,
+      },
+    ],
+    apple: [
+      {
+        url: brandIcons.apple.src,
+        type: brandIcons.apple.type,
+        sizes: `${brandIcons.apple.width}x${brandIcons.apple.height}`,
+      },
+    ],
+  },
 };
 
 export const viewport: Viewport = {

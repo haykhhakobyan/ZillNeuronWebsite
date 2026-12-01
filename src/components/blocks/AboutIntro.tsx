@@ -8,17 +8,17 @@ export type AboutIntroContent = HomepageContent["about"];
 /** Concise studio introduction (homepage). No invented history, team or awards. */
 export function AboutIntro({ content }: { content: AboutIntroContent }) {
   return (
-    <Section labelledBy="about-intro-heading" tone="secondary">
-      <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+    <Section labelledBy="about-intro-heading" tone="secondary" spacing="compact">
+      <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
         <div>
           <SectionHeading id="about-intro-heading" eyebrow={content.eyebrow} title={content.title} />
-          <div className="mt-6 space-y-4 text-body-lg text-text-secondary">
+          <div className="mt-5 space-y-4 text-body-lg text-text-secondary">
             {content.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
           {content.link ? (
-            <p className="mt-8">
+            <p className="mt-6">
               <TextLink href={content.link.href}>{content.link.label}</TextLink>
             </p>
           ) : null}

@@ -33,7 +33,7 @@ import { buildDirName, resolveContentRoots } from "@/lib/content/roots";
 
 const root = path.resolve(import.meta.dirname, "..");
 const buildDir = path.join(root, buildDirName());
-const { contentDir, publicDir } = resolveContentRoots(root);
+const { contentDir, publicDir, realSitePublicGames } = resolveContentRoots(root);
 const MIN_LENGTH = 16;
 
 if (!fs.existsSync(path.join(buildDir, "BUILD_ID"))) {
@@ -41,7 +41,12 @@ if (!fs.existsSync(path.join(buildDir, "BUILD_ID"))) {
   process.exit(1);
 }
 
-const { repository } = loadContent({ contentDir, publicDir, projectRoot: root });
+const { repository } = loadContent({
+  contentDir,
+  publicDir,
+  projectRoot: root,
+  ignorePublicGameFolders: realSitePublicGames,
+});
 if (!repository) {
   console.error("Content is invalid. Run `pnpm content:validate`.");
   process.exit(1);

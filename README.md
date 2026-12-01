@@ -2,8 +2,8 @@
 
 The official website of **ZillNeuron**, an independent game development and publishing studio. Domain: `https://zillneuron.com`. Slogan: _Built to Play. Designed to Think._
 
-> **Current milestone: W04 — Data-driven game publishing.**
-> A locally running prototype. All content lives in JSON and Markdown files under [`content/`](content/), validated on every build; new games are added with content files only. There is **no CMS, no database and no admin panel** ([ADR 0007](docs/decisions/0007-file-based-content-no-cms-no-database.md)). It is not deployed yet; copy, typography and the Blockmates theme are provisional, and labeled placeholders stand in for the logo exports and Blockmates artwork that have not been supplied.
+> **Current milestone: W06 — Reusable game pages & Blockmates** (implemented; awaiting owner visual and copy approval).
+> A locally running prototype. All content lives in JSON and Markdown files under [`content/`](content/), validated on every build; new games are added with content files only. There is **no CMS, no database and no admin panel** ([ADR 0007](docs/decisions/0007-file-based-content-no-cms-no-database.md)). It is not deployed yet; copy, typography and the Blockmates theme are provisional. The approved ZillNeuron logo package (W05) and the supplied Blockmates website media (W06) are integrated.
 
 ## Architecture
 
@@ -106,14 +106,14 @@ tests/unit, tests/e2e  Vitest and Playwright tests
 docs/                  architecture, roadmap, security, content management, decisions
 ```
 
-## Known limitations (W04)
+## Known limitations (W06)
 
-- Logo exports, favicon and Blockmates artwork are **not yet supplied** — labeled placeholders are used.
-- Copy, typography (Sora + Inter) and the Blockmates "Paper Light" theme are **provisional** (visual approval of W02 is pending).
-- Company, legal, support and contact pages are **placeholders**; no legal text exists yet (W05, W07).
+- The approved ZillNeuron logo package (W05) and the Blockmates website media (W06: icon, symbol, key art, spotlight art, social image, 8 authentic screenshots) are integrated. Five optional Blockmates files are in `public/` but unused (owner decision pending; see `docs/asset-inventory.md`).
+- Copy, typography (Sora + Inter) and the Blockmates "Paper Light" theme are **provisional**. The company pages (W05) and the Blockmates page (W06) use **proposed** copy awaiting owner approval.
+- Legal and game support documents are **placeholders**; no legal text exists yet (W07). The Contact page states that the business email is being set up (W09) and shows no email address.
 - Search-engine indexing is disabled (`robots.txt` disallows all; pages are `noindex`).
 - Not deployed; no domain, email or hosting configured yet (W09).
-- `pnpm content:validate:release` reports the expected launch blockers (placeholder legal text and pages, missing logo and Blockmates artwork, prototype templates).
+- `pnpm content:validate:release` reports the expected launch blockers (24 after W06: placeholder legal text and permanent URLs, pages and the game template awaiting approval, contact mailbox, five unreferenced optional media files).
 
 ## Documentation
 

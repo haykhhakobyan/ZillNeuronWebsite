@@ -29,10 +29,10 @@ describe("permanent URL safeguards", () => {
     );
   });
 
-  it("accepts a redirect for a retired permanent URL", () => {
+  it("does not accept the website-wide policy as a replacement for a game's legal URL (W04-R01)", () => {
     setGame({ publication: "draft" });
     setRedirects([{ source: "/games/test-published/privacy", destination: "/privacy", permanent: true }]);
-    expect(failing(fx.load())).toEqual([]);
+    expect(issueLines(fx.load()).join("\n")).toMatch(/shared company document may cover a game only/);
   });
 
   it("refuses to drop account deletion while delete-account.md exists", () => {

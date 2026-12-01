@@ -40,7 +40,9 @@ import type {
   GameShell,
   HomepageContent,
   LegalDocument,
+  MediaAsset,
   NavigationSettings,
+  PortfolioContent,
   ResourceDocument,
   ResourceDocumentType,
   SiteSettings,
@@ -51,11 +53,32 @@ export interface SitemapEntry {
   lastModified?: string;
 }
 
+/** One game in the company support hub. */
+export interface GameResourceLink {
+  sub: GameSubRoute;
+  href: string;
+  approved: boolean;
+}
+
+export interface SupportDirectoryEntry {
+  internalId: string;
+  slug: string;
+  title: string;
+  shortName: string;
+  /** True when the game still has a public promotional page. */
+  hasGamePage: boolean;
+  /** Approved app icon, or null (the hub then shows the title only). */
+  icon: MediaAsset | null;
+  /** Available permanent resources, support first. */
+  resources: { sub: GameSubRoute; href: string; title: string; approved: boolean }[];
+}
+
 export interface PublicContentAccess {
   site(): SiteSettings;
   navigation(): NavigationSettings;
   features(): FeatureSettings;
   home(): HomepageContent;
+  portfolio(): PortfolioContent;
   companyPage(id: CompanyPageId): CompanyPage;
   contact(): ContactInformation;
   siteDocument(type: "privacy-policy" | "terms-of-use"): LegalDocument;
@@ -73,12 +96,24 @@ export interface PublicContentAccess {
   /** A game's permanent resource, independent of promotional publication. */
   gameDocument(slug: string, type: ResourceDocumentType): ResourceDocument | null;
   /** Resource links shown on a game page (only resources that are available). */
-  gameResourceRoutes(slug: string): { sub: GameSubRoute; href: string }[];
+  /** Available permanent resources; `approved` is false while a document is a placeholder. */
+  gameResourceRoutes(slug: string): GameResourceLink[];
+  /**
+   * Games for the support hub: every non-draft game with at least one available
+   * permanent resource — including unpublished, archived and discontinued games,
+   * which may still need support. Drafts are never listed (unannounced). Ordered
+   * like the portfolio.
+   */
+  supportDirectory(): SupportDirectoryEntry[];
 
   promotionalGameSlugs(): string[];
   resourceGameSlugs(sub: GameSubRoute): string[];
   /** Indexable routes (the sitemap route also checks the environment flag). */
   sitemapEntries(): SitemapEntry[];
+}
+
+function effectiveDraft(game: Game, ctx: VisibilityContext): boolean {
+  return game.publication === "draft" && !ctx.draftPreview;
 }
 
 export function createPublicContentAccess(
@@ -115,6 +150,7 @@ export function createPublicContentAccess(
     navigation: () => repository.navigation,
     features: () => repository.features,
     home: () => repository.home,
+    portfolio: () => repository.portfolio,
     companyPage: (id) => repository.pages[id],
     contact: () => repository.contact,
     siteDocument: (type) => repository.siteDocuments[type],
@@ -149,9 +185,48 @@ export function createPublicContentAccess(
     gameResourceRoutes(slug) {
       const entry = findEntry(slug);
       if (!entry) return [];
-      return (["support", "privacy", "terms", "delete-account"] as const)
-        .filter((sub) => documentFor(entry, subRouteDocumentType[sub]) !== null)
-        .map((sub) => ({ sub, href: gamePath(entry.game.slug, sub) }));
+      return (["support", "privacy", "terms", "delete-account"] as const).flatMap((sub) => {
+        const document = documentFor(entry, subRouteDocumentType[sub]);
+        return document
+          ? [{ sub, href: gamePath(entry.game.slug, sub), approved: document.status === "approved" }]
+          : [];
+      });
+    },
+
+    supportDirectory() {
+      return (
+        repository.games
+          // Drafts are unannounced: never named in the hub, even when one of their documents is
+          // already approved and served at its permanent URL (direct link only).
+          .filter((entry) => effectiveDraft(entry.game, ctx) === false)
+          .map((entry) => ({
+            entry,
+            resources: (["support", "privacy", "terms", "delete-account"] as const).flatMap((sub) => {
+              const document = documentFor(entry, subRouteDocumentType[sub]);
+              return document
+                ? [
+                    {
+                      sub,
+                      href: gamePath(entry.game.slug, sub),
+                      title: document.title,
+                      approved: document.status === "approved",
+                    },
+                  ]
+                : [];
+            }),
+          }))
+          .filter(({ resources }) => resources.length > 0)
+          .sort((a, b) => byDisplayOrder(a.entry.game, b.entry.game))
+          .map(({ entry, resources }) => ({
+            internalId: entry.game.internalId,
+            slug: entry.game.slug,
+            title: entry.game.title,
+            shortName: entry.game.shortName,
+            hasGamePage: isPublic(entry.game, ctx),
+            icon: entry.game.media.icon,
+            resources,
+          }))
+      );
     },
 
     promotionalGameSlugs: () => publicGames().map((g) => g.slug),

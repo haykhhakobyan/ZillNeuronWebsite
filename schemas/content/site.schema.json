@@ -47,6 +47,11 @@
             "minLength": 1,
             "maxLength": 200
           }
+        },
+        "description": {
+          "description": "Short studio description shown in the footer.",
+          "type": "string",
+          "maxLength": 240
         }
       },
       "required": [

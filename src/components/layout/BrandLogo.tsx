@@ -5,9 +5,15 @@ import { cx } from "@/lib/utilities/cx";
 
 type LogoSize = "header" | "footer" | "hero";
 
+/*
+ * Heights only — the width always follows the file's own aspect ratio.
+ * Header (compact logo, 6.92:1): 26px below 380px wide (≈180px wide, so logo + Menu button
+ * fit on 320px screens), 32px from 380px (≈222px), 36px from 640px (≈249px).
+ * Footer (horizontal logo, 5.74:1): 40px (≈230px).
+ */
 const heightClass: Record<LogoSize, string> = {
-  header: "h-8 sm:h-9",
-  footer: "h-9",
+  header: "h-[26px] min-[380px]:h-8 sm:h-9",
+  footer: "h-10",
   hero: "h-16 sm:h-20 lg:h-24",
 };
 
@@ -34,7 +40,8 @@ export function BrandLogo({ variant, size, priority = false, className }: BrandL
         width={asset.width}
         height={asset.height}
         priority={priority}
-        className={cx("w-auto", heightClass[size], className)}
+        // max-w-none + shrink-0: never squeezed by a narrow flex row; object-contain as a last guard.
+        className={cx("w-auto max-w-none shrink-0 object-contain", heightClass[size], className)}
       />
     );
   }

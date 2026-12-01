@@ -1,0 +1,15 @@
+# ZillNeuron — W06 Blockmates media handoff
+
+This is an asset integration brief, not authorization to start W06 independently. Preserve the approved W05 corporate header/footer and the database-free, CMS-independent content architecture.
+
+1. Inspect `public/games/blockmates/`, `content/games/blockmates/game.json`, the actual Zod schemas and current asset validators. Use `asset-inventory.json` as a reference for paths, sizes, alt text and gallery order. Adapt to the actual content schema; do not replace it with the inventory.
+2. Register `/games/blockmates/icon/blockmates-icon.png` as the game icon. Use `/games/blockmates/logo/blockmates-symbol.png` where the transparent symbol is appropriate. It contains no wordmark; use the verified game title as accessible text if needed.
+3. Use `/games/blockmates/artwork/blockmates-portrait-key-art.webp` for the portrait game hero, and `/games/blockmates/artwork/blockmates-featured-game.webp` for the homepage spotlight and game cards where supported. Landscape art is optional. Inspect current `media.hero`, `media.promo`, `media.icon`, `media.logo` and game card mappings; extend only if a concrete need is found.
+4. Use `/games/blockmates/artwork/blockmates-social.png` for game-specific social metadata (1200 × 630). Preserve ZillNeuron's corporate default social image on other pages.
+5. Display authentic screenshots 01–08 in the game gallery, using the inventory alt text and original 9:16 proportions. 09–11 are optional alternatives. Do not substitute the store promotional composites for authentic captures. Keep image presentation responsive, accessible and not distorted. Use the existing image optimization strategy; avoid loading all gallery images eagerly.
+6. Preserve the Blockmates Paper Light theme direction, using approved actual game visuals and complementary CSS styling. The original MainBackground.webp must not be reused as a web background. Do not generate or redraw gameplay, logo or game sprites. The supplied assets are sufficient for the current integration.
+7. Keep game lifecycle and store availability truthful. No live production store URL is supplied. Do not imply that the game has launched. Keep independently required legal and support resources intact and production indexing disabled until authorized.
+8. Update the actual asset inventory, content metadata, validation, tests and release-readiness check. Only clear missing-media blockers when the corresponding real file is present, integrated, valid and approved as required. Do not clear legal, operational or owner approval blockers.
+9. Run `pnpm content:validate`, `pnpm check`, `pnpm test:e2e` and `pnpm content:validate:release`. Regenerate JSON Schemas if any schema legitimately changes. Report actual results and remaining blockers; distinguish cloud from Windows validation. Capture desktop/mobile Blockmates and homepage spotlight screenshots for owner review.
+
+No dependencies, database, CMS, public admin panel, deployment, Unity project edits or store publication are authorized by this brief. Complete visual W06 approval separately.

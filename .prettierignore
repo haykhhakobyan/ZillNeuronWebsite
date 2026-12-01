@@ -12,3 +12,6 @@ next-env.d.ts
 src/styles/fonts
 public
 schemas/content
+
+# Supplied Blockmates media package documents (kept verbatim)
+docs/media/

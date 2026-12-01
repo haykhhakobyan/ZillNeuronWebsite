@@ -9,8 +9,8 @@ Read **docs/content-management.md** (and **docs/game-publishing.md** for games) 
 
 - `settings/` — site-wide settings, navigation, feature flags, redirects,
   permanent URLs
-- `company/` — homepage, about, support, contact and the website's legal
-  documents
+- `company/` — homepage, games portfolio text (`portfolio.json`), about,
+  support, contact and the website's legal documents
 - `games/<slug>/` — one folder per game (`game.json` plus its legal and
   support documents). New folders are discovered automatically.
 

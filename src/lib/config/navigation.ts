@@ -16,12 +16,20 @@ export function isNavGroup(item: NavItem): item is NavGroupItem {
   return "children" in item;
 }
 
-/** Always rendered by code. Not removable through content or feature flags. */
-export const mandatoryFooterLinks: readonly NavLinkItem[] = [
-  { label: "Support", href: "/support" },
+/** Footer "Support" column — always rendered by code. */
+export const footerSupportLinks: readonly NavLinkItem[] = [
+  { label: "Player Support", href: "/support" },
+  { label: "Contact", href: "/contact" },
+];
+
+/** Footer "Legal" column — always rendered by code. */
+export const footerLegalLinks: readonly NavLinkItem[] = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Use", href: "/terms" },
 ];
+
+/** Always rendered by code. Not removable through content or feature flags. */
+export const mandatoryFooterLinks: readonly NavLinkItem[] = [...footerSupportLinks, ...footerLegalLinks];
 
 /** Flattened list for the mobile menu (groups expanded into their children). */
 export function flattenNavigation(items: readonly NavItem[]): NavLinkItem[] {

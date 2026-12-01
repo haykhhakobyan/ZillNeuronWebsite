@@ -29,6 +29,8 @@ import type { ResourceDocument } from "@/types/content";
 export interface ReleaseOptions {
   /** Name of an active automated-test fixture site, if any. */
   fixture: string | null;
+  /** Brand asset registry (defaults to src/lib/config/brand-assets.ts; overridable in tests). */
+  brand?: Record<BrandAssetKey, unknown>;
 }
 
 const USED_BRAND_ASSETS: readonly BrandAssetKey[] = ["horizontal", "compactHorizontal"];
@@ -69,17 +71,28 @@ export function checkReleaseReadiness(result: LoadResult, options: ReleaseOption
   }
 
   // Page templates and company pages.
-  for (const route of staticRoutes.filter((r) => r.readiness === "prototype")) {
-    block(
-      "src/lib/config/routes.ts",
-      `route:${route.path}`,
-      "readiness",
-      `The ${route.path} page is still a visual prototype.`,
-      'Approve the final page design (W05/W06) and set its readiness to "ready".',
-      "prototype-route",
-    );
+  for (const route of staticRoutes) {
+    if (route.readiness === "prototype") {
+      block(
+        "src/lib/config/routes.ts",
+        `route:${route.path}`,
+        "readiness",
+        `The ${route.path} page is still a visual prototype.`,
+        'Approve the final page design (W05/W06) and set its readiness to "ready".',
+        "prototype-route",
+      );
+    } else if (route.readiness === "pending-approval") {
+      block(
+        "src/lib/config/routes.ts",
+        `route:${route.path}`,
+        "readiness",
+        `The ${route.path} page is implemented but its design and copy are awaiting owner approval.`,
+        'After approving the screenshots and copy, set its readiness to "ready".',
+        "page-pending-approval",
+      );
+    }
   }
-  if (gamePageReadiness !== "ready") {
+  if (gamePageReadiness === "prototype") {
     block(
       "src/lib/config/routes.ts",
       "route:/games/[slug]",
@@ -88,32 +101,58 @@ export function checkReleaseReadiness(result: LoadResult, options: ReleaseOption
       "Approve the final game page design (W06).",
       "prototype-route",
     );
+  } else if (gamePageReadiness !== "ready") {
+    block(
+      "src/lib/config/routes.ts",
+      "route:/games/[slug]",
+      "gamePageReadiness",
+      "Game pages are implemented, but their design, promotional artwork and copy are awaiting owner approval.",
+      'After approving the W06 visual review and the proposed copy, set gamePageReadiness to "ready".',
+      "page-pending-approval",
+    );
   }
   for (const id of ["about", "support"] as const) {
-    if (repository.pages[id].status !== "published") {
+    const page = repository.pages[id];
+    if (page.status === "placeholder") {
       block(
         `content/company/${id}.md`,
         `page:${id}`,
         "status",
-        `The ${repository.pages[id].title} page is a placeholder.`,
-        "Write and approve the page (W05), then set status: published.",
+        `The ${page.title} page is a placeholder.`,
+        "Write and approve the page, then set status: published.",
         "placeholder-page",
+      );
+    } else if (page.status === "pending-approval") {
+      block(
+        `content/company/${id}.md`,
+        `page:${id}`,
+        "status",
+        `The ${page.title} page is written but its copy is awaiting owner approval.`,
+        "After approving the text, set status: published.",
+        "page-pending-approval",
       );
     }
   }
-  if (repository.contact.status !== "published" || repository.contact.addresses.length === 0) {
+  const contact = repository.contact;
+  if (contact.status !== "published" || contact.addresses.length === 0) {
+    const missing = [
+      ...(contact.status === "placeholder" ? ["the page is a placeholder"] : []),
+      ...(contact.status === "pending-approval" ? ["its copy is awaiting owner approval"] : []),
+      ...(contact.addresses.length === 0 ? ["no verified business address is listed (mailbox: W09)"] : []),
+    ];
     block(
       "content/company/contact.json",
       "page:contact",
-      "addresses",
-      "The Contact page is a placeholder or lists no verified address.",
-      "Set up the business mailbox (W09), add the verified addresses and set status: published.",
-      "placeholder-page",
+      contact.addresses.length === 0 ? "addresses" : "status",
+      `The Contact page is not operational: ${missing.join("; ")}.`,
+      "Set up the business mailbox (W09), add the verified addresses, approve the copy and set status: published.",
+      contact.addresses.length === 0 ? "contact-not-operational" : "page-pending-approval",
     );
   }
 
   // Brand assets.
-  const missingBrand = USED_BRAND_ASSETS.filter((key) => !brandAssets[key]);
+  const brand = options.brand ?? brandAssets;
+  const missingBrand = USED_BRAND_ASSETS.filter((key) => !brand[key]);
   if (missingBrand.length > 0) {
     block(
       "src/lib/config/brand-assets.ts",
@@ -122,6 +161,17 @@ export function checkReleaseReadiness(result: LoadResult, options: ReleaseOption
       "Approved ZillNeuron logo exports are missing; placeholders are shown.",
       "Add the owner-supplied exports to public/brand/ and register them (docs/asset-inventory.md).",
       "missing-brand-asset",
+    );
+  }
+
+  if (!repository.site.seo.defaultSocialImage) {
+    block(
+      "content/settings/site.json",
+      "settings:site",
+      "seo.defaultSocialImage",
+      "No default social sharing image is configured.",
+      "Add the approved company social image (1200 × 630) under public/brand/ and set seo.defaultSocialImage.",
+      "missing-social-image",
     );
   }
 
@@ -172,6 +222,15 @@ export function checkReleaseReadiness(result: LoadResult, options: ReleaseOption
         "media.hero",
         `${game.shortName} has no approved key art; a placeholder is shown.`,
         "Add the approved key art (W06).",
+        "missing-game-media",
+      );
+    if (game.featured && !game.archived && game.lifecycle !== "discontinued" && !game.media.promo)
+      block(
+        json,
+        entity,
+        "media.promo",
+        `${game.shortName} is featured but has no promotional artwork; the homepage spotlight shows a placeholder.`,
+        "Add the approved spotlight artwork (e.g. 1600 × 1200) as media.promo.",
         "missing-game-media",
       );
     if (

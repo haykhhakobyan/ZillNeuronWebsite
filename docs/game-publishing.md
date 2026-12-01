@@ -41,14 +41,16 @@ Every page uses the same rules (`src/lib/data/visibility.ts`); no page filters g
 | `draft`                                       | 404                        | no                | no                  | no                          | no                | none                    | 404 (unless a document is `approved`)  |
 | `published`, in development … beta            | ✓                          | if `featured`     | ✓ (if not featured) | "In development & upcoming" | ✓                 | page metadata           | ✓                                      |
 | `published`, `released`, store link active    | ✓                          | if `featured`     | no                  | "Available now"             | no                | page metadata           | ✓                                      |
-| `published`, `released`, no active store link | ✓ ("Released")             | if `featured`     | no                  | "More games"                | no                | page metadata           | ✓                                      |
-| `published`, `discontinued`                   | ✓ ("Discontinued")         | **no**            | no                  | "More games"                | no                | page metadata           | ✓                                      |
+| `published`, `released`, no active store link | ✓ ("Released")             | if `featured`     | no                  | "More Games"                | no                | page metadata           | ✓                                      |
+| `published`, `discontinued`                   | ✓ ("Discontinued")         | **no**            | no                  | "More Games"                | no                | page metadata           | ✓                                      |
 | `published` + `archived: true`                | ✓ (reachable, not indexed) | no                | no                  | no                          | no                | noindex, not in sitemap | ✓                                      |
 | `unpublished`                                 | 404                        | no                | no                  | no                          | no                | none                    | ✓ (placeholder or approved)            |
 
 \* Search indexing is disabled until launch, and game pages enter the sitemap only once the game page template is approved (W06). Approved legal documents enter the sitemap once indexing is enabled. Redirected (old) URLs never appear in the sitemap.
 
-**Sections hide themselves when empty**: no "Featured", "Upcoming" or "More games" section is shown without games, and no fictional placeholder games are ever generated.
+**Sections hide themselves when empty**: no "Featured", "Available now", "Upcoming" or "More Games" section is shown without games (W05: the empty "Available now" heading is gone), and no fictional placeholder games are ever generated. Section titles and descriptions are content (`content/company/portfolio.json`); the section is titled "More Games" (W05 final; briefly "Other released games" during W05). Wording only — the rule is unchanged: released games without an active store link, and discontinued games.
+
+**Support hub** (`/support`, W05): lists every non-draft game with at least one public legal or support page — including unpublished, archived and discontinued games, which may still need support. Draft games are never named there.
 
 **Order** is deterministic everywhere: `displayOrder` (lower first), then title, then the permanent `internalId`. Two published games with the same `displayOrder` produce a warning.
 
@@ -73,13 +75,13 @@ Upcoming = published, not archived, lifecycle `in-development`, `coming-soon`, `
 ]
 ```
 
-| `status`      | Shown on the site                     | Store link (action)                                                                              |
-| ------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `hidden`      | Never (use for unannounced platforms) | No                                                                                               |
-| `coming-soon` | "Coming soon"                         | No                                                                                               |
-| `testing`     | "In testing" (public wording only)    | **Never** — no testing links, ever                                                               |
-| `live`        | "Available"                           | Yes, if `storeUrl` is set **and** `storeUrlConfirmed: true` **and** the game is not discontinued |
-| `removed`     | "No longer available"                 | No                                                                                               |
+| `status`      | Shown on the site                                                  | Store link (action)                                                                        |
+| ------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `hidden`      | Never (use for unannounced platforms)                              | No                                                                                         |
+| `coming-soon` | "Coming soon"                                                      | No                                                                                         |
+| `testing`     | "In testing" (public wording only)                                 | **Never** — no testing links, ever                                                         |
+| `live`        | "Available" — only with an active store link (otherwise see below) | Yes, if `storeUrl` is set **and** `storeUrlConfirmed: true` **and** the game is `released` |
+| `removed`     | "No longer available"                                              | No                                                                                         |
 
 Platforms: `android`, `ios`, `windows`, `steam`, `web`, `other`.
 
@@ -95,9 +97,17 @@ Platforms: `android`, `ios`, `windows`, `steam`, `web`, `other`.
 
 Always rejected: `http:` and other schemes, look-alike hosts (`play.google.com.evil.example`), embedded credentials, ports, fragments, tracking parameters (`utm_*`, `gclid`, `pcampaignid` …), developer-account pages instead of the game listing, Play testing / internal-test links, TestFlight and Firebase App Distribution links. Release notes may not contain links or email addresses.
 
+**No contradictory availability (W05, W04-R02).**
+
+- A **pre-release** game (`in-development`, `coming-soon`, `alpha`, `beta`) with a `live` platform is a **publication error**: it would be "upcoming" and downloadable at the same time. When a game launches on a platform, set `"lifecycle": "released"` (other platforms can stay `coming-soon`). For a public early-access or open-testing phase, keep the platform at `testing` — the site shows "In testing" and no store link.
+- A **discontinued** game that still lists a platform as `live` (a warning) is shown as "No longer available" for that platform, never "Available", and has no store link.
+- "Available" on a platform chip and "Available now" on a game always come from the same rule (`storeActions` / `presentedPlatformStatus` in `src/lib/data/visibility.ts`).
+
 **Validation cannot know whether a listing exists or belongs to ZillNeuron** (for example a listing under the old development account). That is why a live store link needs `"storeUrlConfirmed": true`, which you set only after opening the URL yourself. Without it, a published game fails validation.
 
-**Available** = published, not archived, `released`, and at least one platform with an active store link. A released game whose platforms are all removed is shown as "Released" under "More games", with the sentence "… is not currently available in app stores." A store URL alone never makes a game available. Official store badge artwork (`showBadge`) arrives in W06; until then a live platform is a plain text link.
+**Available** = published, not archived, `released`, and at least one platform with an active store link. A released game whose platforms are all removed is shown as "Released" under "More Games", with the sentence "… is not currently available in app stores." A store URL alone never makes a game available. A live platform is a plain text link on the game hero (cards and the spotlight stay informational, with a single link to the game page). **Official store badge artwork is not used yet (W06 decision):** no production listing exists, and the badge kits' usage terms must be checked when one does. `showBadge` is kept for that moment and has no visible effect today.
+
+**Game page consistency (W06, closes W04-R02).** Status badge, platform chips, availability sentence and store links on the game hero all derive from `storeActions` / `presentedPlatformStatus` / `publicStatus`. Tested with the real template (`tests/unit/game-page-template.test.ts`): a pre-release game with a confirmed live URL shows no store link; a released game can be "Available" on Android while iOS is "Coming soon" (one link only); an unconfirmed URL, a `removed` platform or a discontinued game never produce a link; game cards never contain a store link. Blockmates today: `in-development`, Android `coming-soon`, no store URL → "In development", "Android · Coming soon", "not yet available in app stores".
 
 ## 6. Operations
 
@@ -112,7 +122,7 @@ All operations are file edits followed by `pnpm content:validate`, a check in `p
 | **Unpublish**   | `"publication": "unpublished"`                                                                 | Page 404, gone from listings; legal/support URLs remain                                                                     |
 | **Republish**   | `"publication": "published"`                                                                   | Page returns with the same `internalId` and URL                                                                             |
 | **Archive**     | `"archived": true`                                                                             | Page reachable but unlisted and not indexed; legal/support remain                                                           |
-| **Discontinue** | `"lifecycle": "discontinued"`, platforms `removed`                                             | Labelled Discontinued, only under "More games", no store links; add `archived: true` to hide it from the portfolio entirely |
+| **Discontinue** | `"lifecycle": "discontinued"`, platforms `removed`                                             | Labelled Discontinued, only under "More Games", no store links; add `archived: true` to hide it from the portfolio entirely |
 | **Rename slug** | See §8                                                                                         | Old URLs redirect permanently                                                                                               |
 
 Never change `internalId`. Never return a game whose legal URLs are registered to `draft` without redirects (validation stops you).
@@ -121,8 +131,20 @@ Never change `internalId`. Never return a game whose legal URLs are registered t
 
 Each non-draft game has `/games/<slug>/privacy`, `/terms`, `/support` and, when `accountDeletionApplicable` is true, `/delete-account`. They are independent of the promotional page: they keep working when the game is unpublished, archived, discontinued or no longer on any platform.
 
-- **Register** every URL you give to a store or to players in `content/settings/permanent-routes.json`. Validation then fails if it would ever break.
-- A registered legal URL may only be redirected to the **same kind of resource** (privacy → privacy, at the new slug or the website-wide `/privacy`; account deletion → the game's account-deletion page). A redirect to an unrelated page does not count.
+- **Register** every URL you give to a store or to players in `content/settings/permanent-routes.json`, **with the game's identity** (W05, W04-R01):
+
+  ```json
+  {
+    "path": "/games/blockmates/privacy",
+    "reason": "Blockmates privacy policy URL for store listings",
+    "gameId": "blockmates"
+  }
+  ```
+
+  `gameId` is the game's permanent `internalId` (it does not change when the slug is renamed). It is required for every `/games/<slug>/{privacy,terms,support,delete-account}` entry. Validation then fails if the URL would ever break.
+
+- A registered legal URL may only be redirected to the **same kind of resource of the same game** (privacy → privacy at the game's new slug; account deletion → the game's account-deletion page). Validation rejects: a redirect to an unrelated page; a redirect (or chain) ending at **another game's** document of the same type; a slug that now belongs to a different game (`gameId` ≠ the `internalId` at that slug); and a redirect to the website-wide `/privacy`, `/terms` or `/support`.
+- **Shared company policy:** a website-wide document may cover a game only when that coverage is explicitly established and approved. There is no mechanism for this yet, so such redirects are rejected; if the owner wants shared policies, W07 adds an explicit, approved coverage declaration.
 - **URL continuity ≠ readiness.** A placeholder page keeps the URL working, but it is not a legal document. `pnpm content:validate:release` reports every placeholder, draft or unregistered resource as a release blocker (§11).
 - Blockmates keeps `accountDeletionApplicable: true` provisionally (guest play, account sign-in and cloud sync are planned); the final deletion workflow and legal text belong to W07.
 
@@ -144,7 +166,7 @@ Avoid it for public games. If necessary (example: `old-name` → `new-name`):
    { "source": "/games/old-name/delete-account", "destination": "/games/new-name/delete-account", "permanent": true }
    ```
 
-6. In `permanent-routes.json` **keep** the old paths (they are historical obligations, now satisfied by the redirects) and add the new ones.
+6. In `permanent-routes.json` **keep** the old paths (they are historical obligations, now satisfied by the redirects) and add the new ones — all with the same `"gameId"` (the unchanged `internalId`).
 7. Run `pnpm content:validate` and `pnpm check`. Update store listings to the new URLs.
 
 Validation rejects duplicate sources, self-redirects, loops, redirects that hide an existing page, reserved paths (`/_next`, `/api`, `/dev`, `/admin`), external or unsafe destinations, destinations that do not exist (for example an unknown or draft game) and warns about chains. Canonical URLs always use the current slug; redirected URLs never appear in the sitemap.
@@ -199,7 +221,7 @@ Content JSON files start with a `"$schema"` line pointing to generated schemas i
 3. Replace every `REPLACE:` value. Set platforms (start `hidden`), `accountDeletionApplicable` (delete `delete-account.md` if there are no accounts).
 4. `pnpm content:validate` — draft notices are expected; fix errors.
 5. Preview with `ZN_PREVIEW_DRAFTS=true` + `pnpm dev`; check desktop and mobile.
-6. After approval: publish (§6), register the permanent URLs (§7), add approved media (§9), `pnpm check`, review `git diff`, commit.
+6. After approval: publish (§6), register the permanent URLs with `"gameId": "<internalId>"` (§7), add approved media (§9), `pnpm check`, review `git diff`, commit.
 
 The template lives in `templates/game/` with its own README; it is never discovered or built.
 

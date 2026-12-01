@@ -29,7 +29,9 @@
   "platforms": [
     {
       "platform": "android",
-      "status": "removed"
+      "status": "live",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.example.fixture.discontinued",
+      "storeUrlConfirmed": true
     }
   ],
   "appearance": {

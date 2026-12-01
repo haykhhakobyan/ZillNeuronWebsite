@@ -3,10 +3,16 @@
   "company": {
     "copyrightHolder": "ZillNeuron",
     "socialLinks": [],
-    "legalLines": []
+    "legalLines": [],
+    "description": "An independent game studio creating thoughtful and engaging experiences."
   },
   "seo": {
     "defaultDescription": "ZillNeuron is an independent game development and publishing studio creating engaging games across multiple genres.",
-    "defaultSocialImage": null
+    "defaultSocialImage": {
+      "src": "/brand/zillneuron-social.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "ZillNeuron logo with the slogan Built to Play. Designed to Think."
+    }
   }
 }
